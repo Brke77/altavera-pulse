@@ -1,0 +1,314 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "olayKaydi",
+  "position": {
+    "x": 168,
+    "y": 744,
+    "z": 10000,
+    "width": 1096,
+    "height": 296,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olay"
+                    }
+                  },
+                  "Property": "Olay No"
+                }
+              },
+              "queryRef": "Olay.Olay No",
+              "nativeQueryRef": "Olay No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olay"
+                    }
+                  },
+                  "Property": "Olay Türü"
+                }
+              },
+              "queryRef": "Olay.Olay Türü",
+              "nativeQueryRef": "Olay Türü",
+              "displayName": "Tür"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bileşen"
+                    }
+                  },
+                  "Property": "Bileşen"
+                }
+              },
+              "queryRef": "Bileşen.Bileşen",
+              "nativeQueryRef": "Bileşen"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olay"
+                    }
+                  },
+                  "Property": "Olay Başlangıcı"
+                }
+              },
+              "queryRef": "Olay.Olay Başlangıcı",
+              "nativeQueryRef": "Olay Başlangıcı",
+              "displayName": "Başlangıç"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olay"
+                    }
+                  },
+                  "Property": "Süre (saat)"
+                }
+              },
+              "queryRef": "Olay.Süre (saat)",
+              "nativeQueryRef": "Süre (saat)",
+              "displayName": "Süre (sa)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olay"
+                    }
+                  },
+                  "Property": "Durum"
+                }
+              },
+              "queryRef": "Olay.Durum",
+              "nativeQueryRef": "Durum"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Olay Gelir Kaybı (€)"
+                }
+              },
+              "queryRef": "Ölçüler.Olay Gelir Kaybı (€)",
+              "nativeQueryRef": "Olay Gelir Kaybı (€)",
+              "displayName": "Gelir kaybı"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Olay"
+                  }
+                },
+                "Property": "Olay Başlangıcı"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "imageWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            },
+            "imageHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Olay.Olay No"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Olay.Olay Türü"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "260D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Bileşen.Bileşen"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Olay.Olay Başlangıcı"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Olay.Süre (saat)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Olay.Durum"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "140D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ölçüler.Olay Gelir Kaybı (€)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Olay kaydı'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

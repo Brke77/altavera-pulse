@@ -1,0 +1,201 @@
+/// Plansız arıza, planlı bakım ve dış kaynaklı kesinti kayıtları.
+table Olay
+	lineageTag: a514d542-458f-53b8-91ff-e66df9387e78
+
+	/// Olay anahtarı
+	column 'Olay No'
+		dataType: string
+		lineageTag: 9ea208c6-554f-5d43-aef0-41260ae47b37
+		summarizeBy: none
+		sourceColumn: Olay No
+
+		annotation SummarizationSetBy = User
+
+	/// Santral anahtarı
+	column 'Santral ID'
+		dataType: string
+		isHidden
+		lineageTag: 9829c90e-6063-5a5b-b039-dd4fb23ca598
+		summarizeBy: none
+		sourceColumn: Santral ID
+
+		annotation SummarizationSetBy = User
+
+	/// Bileşen anahtarı
+	column 'Bileşen ID'
+		dataType: string
+		isHidden
+		lineageTag: dd845e19-b701-5e41-8cc8-8d6a3c7798ef
+		summarizeBy: none
+		sourceColumn: Bileşen ID
+
+		annotation SummarizationSetBy = User
+
+	/// Olay türü
+	column 'Olay Türü'
+		dataType: string
+		lineageTag: 4fce4a49-5572-5d40-9150-17d159d1d4bc
+		summarizeBy: none
+		sourceColumn: Olay Türü
+
+		annotation SummarizationSetBy = User
+
+	/// Başlangıç tarihi ve saati
+	column 'Olay Başlangıcı'
+		dataType: dateTime
+		formatString: dd.MM.yyyy HH:mm
+		lineageTag: 3665292e-9a68-59e4-a577-888db29e6421
+		summarizeBy: none
+		sourceColumn: Olay Başlangıcı
+
+		annotation SummarizationSetBy = User
+
+	/// Bitiş tarihi ve saati; açık olayda boş
+	column 'Olay Bitişi'
+		dataType: dateTime
+		formatString: dd.MM.yyyy HH:mm
+		lineageTag: 43ca5260-5f75-5745-8915-c2be56f8569e
+		summarizeBy: none
+		sourceColumn: Olay Bitişi
+
+		annotation SummarizationSetBy = User
+
+	/// Başlangıç günü; takvim ilişkisi
+	column 'Başlangıç Tarihi'
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: dd1a8778-dc3f-5c30-9712-23cd26bb75ac
+		summarizeBy: none
+		sourceColumn: Başlangıç Tarihi
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Süre (saat); açık olayda boş
+	column 'Süre (saat)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 18b1ccd1-0ca7-5c6c-8988-ff223fdf7cff
+		summarizeBy: none
+		sourceColumn: Süre (saat)
+
+		annotation SummarizationSetBy = User
+
+	/// Devre dışı kalan güç (MW)
+	column 'Etkilenen Güç (MW)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ef53fc46-f2a5-5758-963c-c5afa7e272f0
+		summarizeBy: none
+		sourceColumn: Etkilenen Güç (MW)
+
+		annotation SummarizationSetBy = User
+
+	/// Olayın toplam enerji kaybı (MWh)
+	column 'Kayıp Enerji (MWh)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 812d662a-41b9-5def-801e-1480b84b2ba9
+		summarizeBy: none
+		sourceColumn: Kayıp Enerji (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Olayın toplam gelir kaybı (€)
+	column 'Kayıp Gelir (€)'
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 8c8bb542-98bd-5635-8e09-8b3658a9267a
+		summarizeBy: none
+		sourceColumn: Kayıp Gelir (€)
+
+		annotation SummarizationSetBy = User
+
+	/// Onarım maliyeti (€); MK02 kaleminin kaynağı
+	column 'Onarım Tutarı (€)'
+		dataType: double
+		formatString: #,0 €
+		lineageTag: c5ad2e0b-fd39-5dac-89d5-75c1db42b742
+		summarizeBy: none
+		sourceColumn: Onarım Tutarı (€)
+
+		annotation SummarizationSetBy = User
+
+	/// Öncelik: P1, P2, P3 veya Planlı
+	column Öncelik
+		dataType: string
+		lineageTag: 41db5d38-d01f-5caa-a56e-5292be6ed022
+		summarizeBy: none
+		sourceColumn: Öncelik
+
+		annotation SummarizationSetBy = User
+
+	/// Kapalı veya Açık
+	column Durum
+		dataType: string
+		lineageTag: 075e344b-b154-583b-b8e3-c651118cd7ae
+		summarizeBy: none
+		sourceColumn: Durum
+
+		annotation SummarizationSetBy = User
+
+	/// Bağlı anomali; çoğu olayda boş
+	column 'Anomali ID'
+		dataType: string
+		isHidden
+		lineageTag: 935d21d2-83a6-5bac-b956-7df58c6a5b91
+		summarizeBy: none
+		sourceColumn: Anomali ID
+
+		annotation SummarizationSetBy = User
+
+	partition Olay = m
+		mode: import
+		queryGroup: 'Olgu Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\fact_olay.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"olay_id", type text},
+				        {"santral_id", type text},
+				        {"bilesen_id", type text},
+				        {"olay_turu", type text},
+				        {"baslangic_zamani", type datetime},
+				        {"bitis_zamani", type datetime},
+				        {"baslangic_tarihi", type date},
+				        {"sure_saat", type number},
+				        {"etkilenen_guc_mw", type number},
+				        {"kayip_enerji_mwh", type number},
+				        {"kayip_gelir_eur", type number},
+				        {"onarim_maliyeti_eur", type number},
+				        {"oncelik", type text},
+				        {"durum", type text},
+				        {"anomali_id", type text}
+				    }, "en-US"),
+				    // Boş metin anahtarları null yapılır
+				    Boslar = Table.ReplaceValue(Turler, "", null, Replacer.ReplaceValue, {"anomali_id"}),
+				    Adlar = Table.RenameColumns(Boslar, {
+				        {"olay_id", "Olay No"},
+				        {"santral_id", "Santral ID"},
+				        {"bilesen_id", "Bileşen ID"},
+				        {"olay_turu", "Olay Türü"},
+				        {"baslangic_zamani", "Olay Başlangıcı"},
+				        {"bitis_zamani", "Olay Bitişi"},
+				        {"baslangic_tarihi", "Başlangıç Tarihi"},
+				        {"sure_saat", "Süre (saat)"},
+				        {"etkilenen_guc_mw", "Etkilenen Güç (MW)"},
+				        {"kayip_enerji_mwh", "Kayıp Enerji (MWh)"},
+				        {"kayip_gelir_eur", "Kayıp Gelir (€)"},
+				        {"onarim_maliyeti_eur", "Onarım Tutarı (€)"},
+				        {"oncelik", "Öncelik"},
+				        {"durum", "Durum"},
+				        {"anomali_id", "Anomali ID"}
+				    })
+				in
+				    Adlar
+

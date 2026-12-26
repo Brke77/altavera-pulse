@@ -1,0 +1,2 @@
+etiket,aciklama,sirket,gercek_baslangic,gercek_bitis,butce_bitis,para_birimi,tohum,uretici,yazar
+Sentetik örnek veri,"Altavera Enerji kurgusal bir şirkettir. Bu veri setindeki bütün sayılar sentetik olarak üretilmiştir; gerçek bir kurum, santral veya pazarla ilişkisi yoktur.",Altavera Enerji (kurgusal),2024-01-01,2026-10-31,2026-12-31,EUR,20261114,03_Veri_Seti/uretici/uret.py,M. Mustafa Bolat

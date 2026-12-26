@@ -1,0 +1,52 @@
+/// Görselde gösterilecek ölçüyü seçtiren alan parametresi
+table Metrik
+	lineageTag: fdffb280-46ad-5714-8093-79f5c4bf8118
+
+	column Metrik
+		lineageTag: ab17e30c-0776-53fa-b4d9-03fa23322f7c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Metrik Sırası'
+
+		relatedColumnDetails
+			groupByColumn: 'Metrik Alanları'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metrik Alanları'
+		isHidden
+		lineageTag: cbc2f52a-27c7-5398-ab11-c4732fffbf85
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Metrik Sırası'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metrik Sırası'
+		isHidden
+		formatString: 0
+		lineageTag: 42a1e00b-11a1-52e6-a35c-43034bb26dd5
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrik = calculated
+		mode: import
+		source =
+				{
+				    ("Gelir", NAMEOF ( 'Ölçüler'[Gelir] ), 0),
+				    ("Net Üretim (GWh)", NAMEOF ( 'Ölçüler'[Net Üretim (GWh)] ), 1),
+				    ("FAVÖK", NAMEOF ( 'Ölçüler'[FAVÖK] ), 2),
+				    ("Gerçekleşen Fiyat (€/MWh)", NAMEOF ( 'Ölçüler'[Gerçekleşen Fiyat (€/MWh)] ), 3),
+				    ("Kullanılabilirlik %", NAMEOF ( 'Ölçüler'[Kullanılabilirlik %] ), 4),
+				    ("Kısıt Kaybı %", NAMEOF ( 'Ölçüler'[Kısıt Kaybı %] ), 5),
+				    ("OPEX", NAMEOF ( 'Ölçüler'[OPEX] ), 6)
+				}
+

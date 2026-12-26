@@ -1,0 +1,127 @@
+/// Portföyü etkileyen olağan dışı dönemler ve nedenleri.
+table Anomali
+	lineageTag: 84415217-2f6c-5036-a304-b6ecce40c7e4
+
+	/// Anomali anahtarı
+	column 'Anomali ID'
+		dataType: string
+		isHidden
+		lineageTag: dbbad1e3-1373-58e8-8fb6-a674f47e88d4
+		summarizeBy: none
+		sourceColumn: Anomali ID
+
+		annotation SummarizationSetBy = User
+
+	/// Anomali adı
+	column Anomali
+		dataType: string
+		lineageTag: 0ab89d27-d409-55fd-a7a1-e1d9da9d0d41
+		summarizeBy: none
+		sourceColumn: Anomali
+
+		annotation SummarizationSetBy = User
+
+	/// Anomali türü
+	column 'Anomali Türü'
+		dataType: string
+		lineageTag: c49aaa6a-750a-5417-80de-73a7cba40181
+		summarizeBy: none
+		sourceColumn: Anomali Türü
+
+		annotation SummarizationSetBy = User
+
+	/// Başlangıç günü
+	column 'Anomali Başlangıcı'
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: c2e51181-c9c2-5225-a589-5c46d52c743f
+		summarizeBy: none
+		sourceColumn: Anomali Başlangıcı
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Bitiş günü
+	column 'Anomali Bitişi'
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 307804f2-6b58-59fc-8e92-fb7869a58bec
+		summarizeBy: none
+		sourceColumn: Anomali Bitişi
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Nedenin açıklaması
+	column Neden
+		dataType: string
+		lineageTag: fe2916b3-92ec-59ab-9969-e556d834dda1
+		summarizeBy: none
+		sourceColumn: Neden
+
+		annotation SummarizationSetBy = User
+
+	/// Etki mekanizmaları (metin liste)
+	column Mekanizmalar
+		dataType: string
+		lineageTag: 3c3edad5-bd33-5819-8e24-504499fbc3e4
+		summarizeBy: none
+		sourceColumn: Mekanizmalar
+
+		annotation SummarizationSetBy = User
+
+	/// Etkilenen ülke, santral veya pazarlar (metin)
+	column Kapsam
+		dataType: string
+		lineageTag: 7225e53a-ced5-50b2-bd06-69dbb6f9d5cc
+		summarizeBy: none
+		sourceColumn: Kapsam
+
+		annotation SummarizationSetBy = User
+
+	/// Veri setinin önerdiği rapor sayfaları
+	column 'İlgili Sayfa'
+		dataType: string
+		isHidden
+		lineageTag: 7a0b09d3-a468-51e9-b02b-948e3d302aad
+		summarizeBy: none
+		sourceColumn: İlgili Sayfa
+
+		annotation SummarizationSetBy = User
+
+	partition Anomali = m
+		mode: import
+		queryGroup: 'Boyut Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\dim_anomali.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"anomali_id", type text},
+				        {"anomali_adi", type text},
+				        {"anomali_turu", type text},
+				        {"baslangic_tarihi", type date},
+				        {"bitis_tarihi", type date},
+				        {"neden", type text},
+				        {"mekanizmalar", type text},
+				        {"kapsam", type text},
+				        {"ilgili_sayfa", type text}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"anomali_id", "Anomali ID"},
+				        {"anomali_adi", "Anomali"},
+				        {"anomali_turu", "Anomali Türü"},
+				        {"baslangic_tarihi", "Anomali Başlangıcı"},
+				        {"bitis_tarihi", "Anomali Bitişi"},
+				        {"neden", "Neden"},
+				        {"mekanizmalar", "Mekanizmalar"},
+				        {"kapsam", "Kapsam"},
+				        {"ilgili_sayfa", "İlgili Sayfa"}
+				    })
+				in
+				    Adlar
+

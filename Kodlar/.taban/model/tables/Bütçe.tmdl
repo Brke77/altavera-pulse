@@ -1,0 +1,167 @@
+/// Aylık bütçe: üretim, kayıplar, fiyat, gelir ve OPEX. 2026 sonuna kadar doludur.
+table Bütçe
+	lineageTag: 6ff46b3e-e74d-5c72-bb42-f2ae81d21bfd
+
+	/// Ayın ilk günü
+	column 'Ay Başlangıcı'
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: f986e9e7-9508-5622-9b9d-c29f7a7d62db
+		summarizeBy: none
+		sourceColumn: Ay Başlangıcı
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Santral anahtarı
+	column 'Santral ID'
+		dataType: string
+		isHidden
+		lineageTag: c4c73a46-ed17-5f2a-a256-489636c617a7
+		summarizeBy: none
+		sourceColumn: Santral ID
+
+		annotation SummarizationSetBy = User
+
+	/// Bütçe brüt üretim (MWh)
+	column 'Brüt Üretim (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: ffbea5fb-a159-5c2a-8f07-ac42d96daad2
+		summarizeBy: none
+		sourceColumn: Brüt Üretim (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Bütçelenen kullanılabilirlik kaybı (MWh)
+	column 'Kullanılabilirlik Kaybı (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 3ac660d7-ca57-562a-941f-aff8fd5a5290
+		summarizeBy: none
+		sourceColumn: Kullanılabilirlik Kaybı (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Bütçelenen kısıt kaybı (MWh)
+	column 'Kısıt Kaybı (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: fde17721-c09a-5472-b2bf-61941f3c18e0
+		summarizeBy: none
+		sourceColumn: Kısıt Kaybı (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Bütçelenen performans kaybı (MWh)
+	column 'Performans Kaybı (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 1b0ee1fd-6709-549b-affc-022ab1a19c1d
+		summarizeBy: none
+		sourceColumn: Performans Kaybı (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// P50 bütçe net üretim (MWh)
+	column 'Net Üretim P50 (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 386883a8-52e1-53c8-9480-0ce8ece78ac8
+		summarizeBy: none
+		sourceColumn: Net Üretim P50 (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// P90 net üretim, temkinli senaryo (MWh)
+	column 'Net Üretim P90 (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 8bf1fe0d-4729-58ff-b938-1fc4b6a63c97
+		summarizeBy: none
+		sourceColumn: Net Üretim P90 (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// P10 net üretim, iyimser senaryo (MWh)
+	column 'Net Üretim P10 (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: a9141a50-8bca-532c-8959-5425ea4e8070
+		summarizeBy: none
+		sourceColumn: Net Üretim P10 (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Bütçe satış fiyatı (€/MWh)
+	column 'Fiyat (€/MWh)'
+		dataType: double
+		isHidden
+		lineageTag: b748b9a6-40c6-5edb-b616-a3e874ba8b7e
+		summarizeBy: none
+		sourceColumn: Fiyat (€/MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Bütçe gelir (€)
+	column 'Gelir (€)'
+		dataType: double
+		isHidden
+		lineageTag: 9d7e86e3-e5d7-5196-91a1-5b0defcc4433
+		summarizeBy: none
+		sourceColumn: Gelir (€)
+
+		annotation SummarizationSetBy = User
+
+	/// Bütçe OPEX (€)
+	column 'OPEX (€)'
+		dataType: double
+		isHidden
+		lineageTag: 32c76a2a-6d1e-55e5-831b-5b753b1b94ee
+		summarizeBy: none
+		sourceColumn: OPEX (€)
+
+		annotation SummarizationSetBy = User
+
+	partition Bütçe = m
+		mode: import
+		queryGroup: 'Olgu Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\fact_butce_aylik.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"ay_baslangic", type date},
+				        {"santral_id", type text},
+				        {"butce_brut_mwh", type number},
+				        {"butce_kullanilabilirlik_kaybi_mwh", type number},
+				        {"butce_kisit_kaybi_mwh", type number},
+				        {"butce_performans_kaybi_mwh", type number},
+				        {"butce_net_mwh", type number},
+				        {"butce_net_p90_mwh", type number},
+				        {"butce_net_p10_mwh", type number},
+				        {"butce_fiyat_eur_mwh", type number},
+				        {"butce_gelir_eur", type number},
+				        {"butce_opex_eur", type number}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"ay_baslangic", "Ay Başlangıcı"},
+				        {"santral_id", "Santral ID"},
+				        {"butce_brut_mwh", "Brüt Üretim (MWh)"},
+				        {"butce_kullanilabilirlik_kaybi_mwh", "Kullanılabilirlik Kaybı (MWh)"},
+				        {"butce_kisit_kaybi_mwh", "Kısıt Kaybı (MWh)"},
+				        {"butce_performans_kaybi_mwh", "Performans Kaybı (MWh)"},
+				        {"butce_net_mwh", "Net Üretim P50 (MWh)"},
+				        {"butce_net_p90_mwh", "Net Üretim P90 (MWh)"},
+				        {"butce_net_p10_mwh", "Net Üretim P10 (MWh)"},
+				        {"butce_fiyat_eur_mwh", "Fiyat (€/MWh)"},
+				        {"butce_gelir_eur", "Gelir (€)"},
+				        {"butce_opex_eur", "OPEX (€)"}
+				    })
+				in
+				    Adlar
+

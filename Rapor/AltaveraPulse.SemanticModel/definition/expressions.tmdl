@@ -1,0 +1,7 @@
+/// Proje klasörünün yolu. Proje taşınırsa Power BI'da Verileri dönüştür > Parametreleri düzenle ile değiştirin.
+expression ProjeKlasoru = "C:\AltaveraPulse" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ab69840c-20ec-5ca5-ac86-ad0453babdc5
+	queryGroup: Parametreler
+
+	annotation PBI_ResultType = Text
+

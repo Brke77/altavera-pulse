@@ -1,0 +1,141 @@
+/// Veri setinin kimliği ve dönemleri. İlişkisi yoktur.
+table 'Veri Bilgisi'
+	isHidden
+	lineageTag: 37000ae6-6715-5bfc-bb95-f8b0a4133a92
+
+	/// Veri türü
+	column Etiket
+		dataType: string
+		lineageTag: 7c693bc8-9a39-5003-8f52-db2a795b2e95
+		summarizeBy: none
+		sourceColumn: Etiket
+
+		annotation SummarizationSetBy = User
+
+	/// Sentetik veri notu
+	column Açıklama
+		dataType: string
+		lineageTag: 7ffb1817-67ea-5211-bee8-19002e0f09e1
+		summarizeBy: none
+		sourceColumn: Açıklama
+
+		annotation SummarizationSetBy = User
+
+	/// Şirket adı
+	column Şirket
+		dataType: string
+		lineageTag: 630bf36b-a6c2-5fb8-8d5b-f224d7c4b4de
+		summarizeBy: none
+		sourceColumn: Şirket
+
+		annotation SummarizationSetBy = User
+
+	/// Gerçekleşen verinin ilk günü
+	column 'Gerçekleşen Başlangıç'
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: eb04c165-a1d3-5d00-b80f-d06498564f86
+		summarizeBy: none
+		sourceColumn: Gerçekleşen Başlangıç
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Gerçekleşen verinin son günü
+	column 'Gerçekleşen Bitiş'
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 30d97c97-8528-53d7-a178-88b7d901edc9
+		summarizeBy: none
+		sourceColumn: Gerçekleşen Bitiş
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Bütçenin son günü
+	column 'Bütçe Bitiş'
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 5d4bcf80-db88-5c8d-a2bc-915ce55b905f
+		summarizeBy: none
+		sourceColumn: Bütçe Bitiş
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Para birimi
+	column 'Para Birimi'
+		dataType: string
+		lineageTag: c4d5ba25-eb7e-505f-a4be-99b335c36261
+		summarizeBy: none
+		sourceColumn: Para Birimi
+
+		annotation SummarizationSetBy = User
+
+	/// Üretimde kullanılan rastgele tohum
+	column Tohum
+		dataType: int64
+		formatString: 0
+		lineageTag: d0436a9b-f7de-54bf-9f0f-483644c7ff19
+		summarizeBy: none
+		sourceColumn: Tohum
+
+		annotation SummarizationSetBy = User
+
+	/// Veriyi üreten betik
+	column Üretici
+		dataType: string
+		lineageTag: 098952a0-f194-5e56-ac3a-67ae1420525b
+		summarizeBy: none
+		sourceColumn: Üretici
+
+		annotation SummarizationSetBy = User
+
+	/// Yazar
+	column Yazar
+		dataType: string
+		lineageTag: 88769d39-e996-5797-a201-00077f6e79df
+		summarizeBy: none
+		sourceColumn: Yazar
+
+		annotation SummarizationSetBy = User
+
+	partition 'Veri Bilgisi' = m
+		mode: import
+		queryGroup: Bilgi
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\veri_bilgisi.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"etiket", type text},
+				        {"aciklama", type text},
+				        {"sirket", type text},
+				        {"gercek_baslangic", type date},
+				        {"gercek_bitis", type date},
+				        {"butce_bitis", type date},
+				        {"para_birimi", type text},
+				        {"tohum", Int64.Type},
+				        {"uretici", type text},
+				        {"yazar", type text}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"etiket", "Etiket"},
+				        {"aciklama", "Açıklama"},
+				        {"sirket", "Şirket"},
+				        {"gercek_baslangic", "Gerçekleşen Başlangıç"},
+				        {"gercek_bitis", "Gerçekleşen Bitiş"},
+				        {"butce_bitis", "Bütçe Bitiş"},
+				        {"para_birimi", "Para Birimi"},
+				        {"tohum", "Tohum"},
+				        {"uretici", "Üretici"},
+				        {"yazar", "Yazar"}
+				    })
+				in
+				    Adlar
+

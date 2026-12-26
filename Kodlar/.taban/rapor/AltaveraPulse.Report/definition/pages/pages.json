@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "komutaMerkezi",
+    "performans",
+    "bolgeler",
+    "operasyon",
+    "riskFirsat",
+    "santralProfili",
+    "ipucuSantral",
+    "ipucuAy",
+    "ipucuKpi"
+  ],
+  "activePageName": "komutaMerkezi"
+}

@@ -1,0 +1,187 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "bolgeler",
+  "displayName": "Bölgeler",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'zemin_bolgeler.svg'"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "zemin_bolgeler.svg"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "ulkeKarnesi",
+      "target": "fiyatYakalama",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ulkeKarnesi",
+      "target": "kisitTrendi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "ulkeKarnesi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "kisitTrendi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "ulkeKarnesi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "fiyatYakalama",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ulkeKarnesi",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ulkeKarnesi",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ulkeKarnesi",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ulkeKarnesi",
+      "target": "pazar",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ulkeKarnesi",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ulkeKarnesi",
+      "target": "ulkeHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ulkeKarnesi",
+      "target": "kaynakSapmasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "pazar",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "ulkeHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fiyatYakalama",
+      "target": "kaynakSapmasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "pazar",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "ulkeHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kisitTrendi",
+      "target": "kaynakSapmasi",
+      "type": "NoFilter"
+    }
+  ]
+}

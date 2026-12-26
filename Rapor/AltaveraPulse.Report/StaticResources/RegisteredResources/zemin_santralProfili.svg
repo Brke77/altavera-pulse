@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, sans-serif">
+<title>Santral Profili zemini</title>
+<rect width="1920" height="1080" fill="#070B14"/>
+<rect width="96" height="1080" fill="#0D1322"/>
+<path d="M95.5 0V1080M96 95.5H1920" stroke="#222C44"/>
+<g transform="translate(30 30) scale(1.5)" fill="none" stroke="#EEF2FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12H6l3-8 5 16 3-8h5.5"/></g>
+<g transform="translate(35.0 130) scale(1.08333)" fill="none" stroke="#8691AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></g>
+<g transform="translate(35.0 234) scale(1.08333)" fill="none" stroke="#8691AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15.5l4-5 3.5 3L20 7"/></g>
+<g transform="translate(35.0 330) scale(1.08333)" fill="none" stroke="#8691AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g>
+<g transform="translate(35.0 426) scale(1.08333)" fill="none" stroke="#8691AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 6V3" transform="rotate(0 12 12)"/><path d="M12 6V3" transform="rotate(45 12 12)"/><path d="M12 6V3" transform="rotate(90 12 12)"/><path d="M12 6V3" transform="rotate(135 12 12)"/><path d="M12 6V3" transform="rotate(180 12 12)"/><path d="M12 6V3" transform="rotate(225 12 12)"/><path d="M12 6V3" transform="rotate(270 12 12)"/><path d="M12 6V3" transform="rotate(315 12 12)"/></g>
+<g transform="translate(35.0 522) scale(1.08333)" fill="none" stroke="#8691AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.1"/></g>
+<rect x="152.5" y="120.5" width="407" height="231" rx="12" fill="#0D1322" stroke="#222C44"/>
+<rect x="584.5" y="120.5" width="407" height="231" rx="12" fill="#0D1322" stroke="#222C44"/>
+<rect x="1016.5" y="120.5" width="407" height="231" rx="12" fill="#0D1322" stroke="#222C44"/>
+<rect x="1448.5" y="120.5" width="407" height="231" rx="12" fill="#0D1322" stroke="#222C44"/>
+<rect x="152.5" y="376.5" width="1127" height="327" rx="12" fill="#0D1322" stroke="#222C44"/>
+<rect x="1304.5" y="376.5" width="551" height="327" rx="12" fill="#0D1322" stroke="#222C44"/>
+<rect x="152.5" y="728.5" width="1127" height="327" rx="12" fill="#0D1322" stroke="#222C44"/>
+<rect x="1304.5" y="728.5" width="551" height="327" rx="12" fill="#0D1322" stroke="#222C44"/>
+</svg>

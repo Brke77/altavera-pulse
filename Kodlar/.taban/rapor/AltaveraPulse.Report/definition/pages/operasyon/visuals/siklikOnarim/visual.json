@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "siklikOnarim",
+  "position": {
+    "x": 1176,
+    "y": 744,
+    "z": 14000,
+    "width": 664,
+    "height": 296,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bileşen"
+                    }
+                  },
+                  "Property": "Bileşen"
+                }
+              },
+              "queryRef": "Bileşen.Bileşen",
+              "nativeQueryRef": "Bileşen",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Plansız Arıza Adedi"
+                }
+              },
+              "queryRef": "Ölçüler.Plansız Arıza Adedi",
+              "nativeQueryRef": "Plansız Arıza Adedi"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Ortalama Onarım Süresi (MTTR)"
+                }
+              },
+              "queryRef": "Ölçüler.Ortalama Onarım Süresi (MTTR)",
+              "nativeQueryRef": "Ortalama Onarım Süresi (MTTR)",
+              "displayName": "Onarım süresi (saat)"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Arıza Gelir Kaybı (€)"
+                }
+              },
+              "queryRef": "Ölçüler.Arıza Gelir Kaybı (€)",
+              "nativeQueryRef": "Arıza Gelir Kaybı (€)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arıza sıklığı ve onarım süresi'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "komutaMerkezi",
+  "displayName": "Komuta Merkezi",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'zemin_komutaMerkezi.svg'"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "zemin_komutaMerkezi.svg"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "aylikGelir",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "gelirHalkasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "kpiUretim",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "kpiFavok",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "kpiKullanilabilirlik",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "kpiFiyat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "gelirKoprusu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "portfoyHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "teknolojiHalkalari",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aylikGelir",
+      "target": "yoneticiIcgoruleri",
+      "type": "NoFilter"
+    }
+  ]
+}

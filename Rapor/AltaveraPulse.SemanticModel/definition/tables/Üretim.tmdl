@@ -1,0 +1,232 @@
+/// Günlük üretim zinciri (potansiyelden nete), fiyat ve gelir. Ana olgu tablosu.
+table Üretim
+	lineageTag: 3a19a624-51ba-5d58-a8c3-29d31b2d5356
+
+	/// Üretim günü
+	column Tarih
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: 61fb24be-7afe-50a3-80cd-8ab11cfd864a
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Santral anahtarı
+	column 'Santral ID'
+		dataType: string
+		isHidden
+		lineageTag: 78b455fc-1464-56c0-85d9-b0da578c77c6
+		summarizeBy: none
+		sourceColumn: Santral ID
+
+		annotation SummarizationSetBy = User
+
+	/// Rüzgâr, güneş veya su kaynağının beklenene oranı (1 = beklenen)
+	column 'Kaynak Endeksi'
+		dataType: double
+		isHidden
+		lineageTag: b0088821-2a5b-5e6e-a2d1-5e50eb8e47bd
+		summarizeBy: none
+		sourceColumn: Kaynak Endeksi
+
+		annotation SummarizationSetBy = User
+
+	/// Eldeki kaynakla kayıpsız üretilebilecek enerji (MWh)
+	column 'Potansiyel Üretim (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 996d54c8-1483-5d8e-aa58-505a61f40354
+		summarizeBy: none
+		sourceColumn: Potansiyel Üretim (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Plansız arıza kaybı (MWh)
+	column 'Arıza Kaybı (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 273cf49b-ba63-5e88-afad-f53a31bc592c
+		summarizeBy: none
+		sourceColumn: Arıza Kaybı (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Dış kaynaklı şebeke kesintisi kaybı (MWh)
+	column 'Şebeke Kesintisi Kaybı (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: e7532cd7-464e-5077-88e2-a941c8667586
+		summarizeBy: none
+		sourceColumn: Şebeke Kesintisi Kaybı (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Planlı bakım kaybı (MWh)
+	column 'Planlı Bakım Kaybı (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 3878e1ca-400d-51e6-9f3c-2f952b7fb2be
+		summarizeBy: none
+		sourceColumn: Planlı Bakım Kaybı (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Şebeke kısıtı (curtailment) kaybı (MWh)
+	column 'Kısıt Kaybı (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: f8d026d5-8b4a-5ece-ad0c-aea2976686ca
+		summarizeBy: none
+		sourceColumn: Kısıt Kaybı (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Performans kaybı (MWh)
+	column 'Performans Kaybı (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 74b6f2f8-7273-56b6-b4ea-4ee724720f7d
+		summarizeBy: none
+		sourceColumn: Performans Kaybı (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Satılan net üretim (MWh)
+	column 'Net Üretim (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: bf397820-f169-58ad-8812-17743684ace2
+		summarizeBy: none
+		sourceColumn: Net Üretim (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Günlüğe dağıtılmış P50 bütçe üretimi (MWh)
+	column 'Bütçe Net Üretim (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 97ec7c71-0747-5dd5-b04f-06ac42acdc25
+		summarizeBy: none
+		sourceColumn: Bütçe Net Üretim (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// PPA ve piyasa karışımı satış fiyatı (€/MWh)
+	column 'Satış Fiyatı (€/MWh)'
+		dataType: double
+		isHidden
+		lineageTag: dbfed85b-623c-515d-b541-bc363819d407
+		summarizeBy: none
+		sourceColumn: Satış Fiyatı (€/MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Toplam gelir (€)
+	column 'Gelir (€)'
+		dataType: double
+		isHidden
+		lineageTag: 01c703de-e3e8-59d0-8eed-ab879fab3955
+		summarizeBy: none
+		sourceColumn: Gelir (€)
+
+		annotation SummarizationSetBy = User
+
+	/// PPA geliri (€)
+	column 'PPA Geliri (€)'
+		dataType: double
+		isHidden
+		lineageTag: c3006c40-5aa1-5d5e-9a03-7e141e6c07b0
+		summarizeBy: none
+		sourceColumn: PPA Geliri (€)
+
+		annotation SummarizationSetBy = User
+
+	/// Piyasa satış geliri (€)
+	column 'Piyasa Geliri (€)'
+		dataType: double
+		isHidden
+		lineageTag: ffaca07f-b454-5025-b393-629137338a7d
+		summarizeBy: none
+		sourceColumn: Piyasa Geliri (€)
+
+		annotation SummarizationSetBy = User
+
+	/// Santralin o aydaki bütçe fiyatı; gelir köprüsünde kullanılır
+	column 'Bütçe Fiyatı (€/MWh)' =
+			LOOKUPVALUE (
+			    'Bütçe'[Fiyat (€/MWh)],
+			    'Bütçe'[Santral ID], 'Üretim'[Santral ID],
+			    'Bütçe'[Ay Başlangıcı], RELATED ( 'Tarih'[Ay Başlangıcı] )
+			)
+		dataType: double
+		isHidden
+		lineageTag: a9af2871-d205-5b07-86df-715fab61738f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// PPA dışında satılan üretimin pazarın günlük ortalama fiyatıyla değeri; fiyat yakalamanın paydası
+	column 'Pazar Değeri (€)' =
+			'Üretim'[Net Üretim (MWh)] * ( 1 - RELATED ( 'Santral'[PPA Oranı] ) )
+			    * LOOKUPVALUE (
+			        'Piyasa Fiyatı'[Günlük Fiyat (€/MWh)],
+			        'Piyasa Fiyatı'[Pazar Kodu], RELATED ( 'Santral'[Pazar Kodu] ),
+			        'Piyasa Fiyatı'[Tarih], 'Üretim'[Tarih]
+			    )
+		dataType: double
+		isHidden
+		lineageTag: 3fa72042-f56e-5209-902f-d702b6a5e8f9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Üretim = m
+		mode: import
+		queryGroup: 'Olgu Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\fact_uretim_gunluk.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"tarih", type date},
+				        {"santral_id", type text},
+				        {"kaynak_endeksi", type number},
+				        {"potansiyel_uretim_mwh", type number},
+				        {"ariza_kaybi_mwh", type number},
+				        {"sebeke_kesintisi_kaybi_mwh", type number},
+				        {"planli_bakim_kaybi_mwh", type number},
+				        {"kisit_kaybi_mwh", type number},
+				        {"performans_kaybi_mwh", type number},
+				        {"net_uretim_mwh", type number},
+				        {"butce_net_uretim_mwh", type number},
+				        {"gerceklesen_fiyat_eur_mwh", type number},
+				        {"gelir_eur", type number},
+				        {"ppa_gelir_eur", type number},
+				        {"piyasa_gelir_eur", type number}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"tarih", "Tarih"},
+				        {"santral_id", "Santral ID"},
+				        {"kaynak_endeksi", "Kaynak Endeksi"},
+				        {"potansiyel_uretim_mwh", "Potansiyel Üretim (MWh)"},
+				        {"ariza_kaybi_mwh", "Arıza Kaybı (MWh)"},
+				        {"sebeke_kesintisi_kaybi_mwh", "Şebeke Kesintisi Kaybı (MWh)"},
+				        {"planli_bakim_kaybi_mwh", "Planlı Bakım Kaybı (MWh)"},
+				        {"kisit_kaybi_mwh", "Kısıt Kaybı (MWh)"},
+				        {"performans_kaybi_mwh", "Performans Kaybı (MWh)"},
+				        {"net_uretim_mwh", "Net Üretim (MWh)"},
+				        {"butce_net_uretim_mwh", "Bütçe Net Üretim (MWh)"},
+				        {"gerceklesen_fiyat_eur_mwh", "Satış Fiyatı (€/MWh)"},
+				        {"gelir_eur", "Gelir (€)"},
+				        {"ppa_gelir_eur", "PPA Geliri (€)"},
+				        {"piyasa_gelir_eur", "Piyasa Geliri (€)"}
+				    })
+				in
+				    Adlar
+

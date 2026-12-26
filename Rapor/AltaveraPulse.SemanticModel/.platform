@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AltaveraPulse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3dcee029-c70a-5ee7-a574-8f17657cb85c"
+  }
+}

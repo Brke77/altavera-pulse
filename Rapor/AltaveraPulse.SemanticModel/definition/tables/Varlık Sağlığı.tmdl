@@ -1,0 +1,71 @@
+/// İzlenen bileşenlerin aylık sağlık endeksi.
+table 'Varlık Sağlığı'
+	lineageTag: 81b18fed-f44e-5e97-b478-9f0668655cfe
+
+	/// Ayın ilk günü
+	column 'Ay Başlangıcı'
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: 92fe82f5-39ee-5812-aaca-b8ef91df5692
+		summarizeBy: none
+		sourceColumn: Ay Başlangıcı
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Santral anahtarı
+	column 'Santral ID'
+		dataType: string
+		isHidden
+		lineageTag: bff0f37e-ac69-55ef-86d7-7a38c169676d
+		summarizeBy: none
+		sourceColumn: Santral ID
+
+		annotation SummarizationSetBy = User
+
+	/// Bileşen anahtarı
+	column 'Bileşen ID'
+		dataType: string
+		isHidden
+		lineageTag: 898205d2-371c-5bdf-831c-d9ffeb72dd2d
+		summarizeBy: none
+		sourceColumn: Bileşen ID
+
+		annotation SummarizationSetBy = User
+
+	/// Sağlık endeksi (0–100; yüksek iyidir)
+	column 'Sağlık Endeksi'
+		dataType: double
+		isHidden
+		lineageTag: 9a2b853d-053e-59e6-9153-dd78680b650c
+		summarizeBy: none
+		sourceColumn: Sağlık Endeksi
+
+		annotation SummarizationSetBy = User
+
+	partition 'Varlık Sağlığı' = m
+		mode: import
+		queryGroup: 'Olgu Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\fact_varlik_sagligi_aylik.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"ay_baslangic", type date},
+				        {"santral_id", type text},
+				        {"bilesen_id", type text},
+				        {"saglik_endeksi", type number}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"ay_baslangic", "Ay Başlangıcı"},
+				        {"santral_id", "Santral ID"},
+				        {"bilesen_id", "Bileşen ID"},
+				        {"saglik_endeksi", "Sağlık Endeksi"}
+				    })
+				in
+				    Adlar
+

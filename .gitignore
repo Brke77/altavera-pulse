@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Power BI yerel dosyaları
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# İşletim sistemi
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,856 @@
+{
+  "aciklama": "ALTAVERA PULSE yerleşimi. Sayfa zeminleri ve görsel konumları bu dosyadan okunur. Ölçüler pikseldir; x ve y 8'in katıdır. 'gorsel', kartın içindeki görselin alanıdır.",
+  "tuval": {
+    "genislik": 1920,
+    "yukseklik": 1080
+  },
+  "izgara": {
+    "birim": 8,
+    "sutunSayisi": 12,
+    "sutunGenisligi": 120,
+    "aralik": 24,
+    "sol": 152,
+    "sag": 1856,
+    "ust": 120,
+    "alt": 1056,
+    "kartIcBosluk": 16,
+    "kartKose": 12
+  },
+  "gezinti": {
+    "x": 0, "y": 0, "genislik": 96, "yukseklik": 1080,
+    "logo": {
+      "x": 24, "y": 24, "genislik": 48, "yukseklik": 48
+    },
+    "ogeler": [
+      {
+        "sayfa": "komutaMerkezi",
+        "simge": "kutular",
+        "x": 0, "y": 120, "genislik": 96, "yukseklik": 88
+      },
+      {
+        "sayfa": "performans",
+        "simge": "trend",
+        "x": 0, "y": 216, "genislik": 96, "yukseklik": 88
+      },
+      {
+        "sayfa": "bolgeler",
+        "simge": "kure",
+        "x": 0, "y": 312, "genislik": 96, "yukseklik": 88
+      },
+      {
+        "sayfa": "operasyon",
+        "simge": "disli",
+        "x": 0, "y": 408, "genislik": 96, "yukseklik": 88
+      },
+      {
+        "sayfa": "riskFirsat",
+        "simge": "ucgen",
+        "x": 0, "y": 504, "genislik": 96, "yukseklik": 88
+      }
+    ]
+  },
+  "baslik": {
+    "x": 96, "y": 0, "genislik": 1824, "yukseklik": 96,
+    "bilesenler": {
+      "sayfaAdi": {
+        "ad": "Sayfa adı ve iş sorusu",
+        "x": 152, "y": 16, "genislik": 552, "yukseklik": 72
+      },
+      "donem": {
+        "ad": "Dönem",
+        "alan": "Tarih[Yıl]",
+        "gorselTuru": "advancedSlicerVisual",
+        "x": 1096, "y": 16, "genislik": 240, "yukseklik": 64
+      },
+      "teknoloji": {
+        "ad": "Teknoloji",
+        "alan": "Teknoloji[Teknoloji]",
+        "gorselTuru": "slicer",
+        "x": 1352, "y": 16, "genislik": 160, "yukseklik": 64
+      },
+      "ulke": {
+        "ad": "Ülke",
+        "alan": "Ülke[Ülke]",
+        "gorselTuru": "slicer",
+        "x": 1528, "y": 16, "genislik": 160, "yukseklik": 64
+      },
+      "temizle": {
+        "ad": "Filtreleri temizle",
+        "gorselTuru": "actionButton",
+        "x": 1704, "y": 40, "genislik": 152, "yukseklik": 40
+      },
+      "geri": {
+        "ad": "← Geri",
+        "gorselTuru": "actionButton",
+        "x": 1704, "y": 40, "genislik": 152, "yukseklik": 40
+      },
+      "hareket": {
+        "ad": "Hareket",
+        "gorselTuru": "slicer",
+        "x": 8, "y": 984, "genislik": 80, "yukseklik": 72
+      }
+    }
+  },
+  "sayfalar": {
+    "komutaMerkezi": {
+      "ad": "Komuta Merkezi",
+      "soru": "Portföy bütçenin neresinde ve sapmayı ne yönetiyor?",
+      "gizli": false,
+      "zemin": "zeminler/komutaMerkezi.svg",
+      "baslik": ["donem", "teknoloji", "ulke", "temizle"],
+      "ozelDilimleyiciler": [],
+      "kartlar": [
+        {
+          "id": "gelirHalkasi",
+          "ad": "Gelir",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "1-4",
+          "x": 152, "y": 120, "genislik": 552, "yukseklik": 232,
+          "gorsel": {
+            "x": 168, "y": 136, "genislik": 520, "yukseklik": 200
+          },
+          "olculer": ["Gelir", "Bütçe Gelir", "Bütçe Gerçekleşme %", "Bütçe Durumu", "Bütçe Sapması (€)", "Yıllık Değişim %"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ],
+          "animasyon": true,
+          "anaDeger": true
+        },
+        {
+          "id": "kpiUretim",
+          "ad": "Net Üretim (GWh)",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "5-6",
+          "x": 728, "y": 120, "genislik": 264, "yukseklik": 232,
+          "gorsel": {
+            "x": 744, "y": 136, "genislik": 232, "yukseklik": 200
+          },
+          "olculer": ["Net Üretim (GWh)", "P50 Bütçe Üretim (GWh)", "Üretim Gerçekleşme %", "Net Üretim Yıllık Değişim %"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "kpiFavok",
+          "ad": "FAVÖK",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "7-8",
+          "x": 1016, "y": 120, "genislik": 264, "yukseklik": 232,
+          "gorsel": {
+            "x": 1032, "y": 136, "genislik": 232, "yukseklik": 200
+          },
+          "olculer": ["FAVÖK", "Bütçe FAVÖK", "FAVÖK Gerçekleşme %", "FAVÖK Yıllık Değişim %"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "kpiKullanilabilirlik",
+          "ad": "Kullanılabilirlik %",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "9-10",
+          "x": 1304, "y": 120, "genislik": 264, "yukseklik": 232,
+          "gorsel": {
+            "x": 1320, "y": 136, "genislik": 232, "yukseklik": 200
+          },
+          "olculer": ["Kullanılabilirlik %", "Kullanılabilirlik Hedefi %", "Kullanılabilirlik Farkı (puan)"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "kpiFiyat",
+          "ad": "Gerçekleşen Fiyat (€/MWh)",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "11-12",
+          "x": 1592, "y": 120, "genislik": 264, "yukseklik": 232,
+          "gorsel": {
+            "x": 1608, "y": 136, "genislik": 232, "yukseklik": 200
+          },
+          "olculer": ["Gerçekleşen Fiyat (€/MWh)", "Bütçe Fiyat (€/MWh)"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "gelirKoprusu",
+          "ad": "Gelir köprüsü",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "1-4",
+          "x": 152, "y": 376, "genislik": 552, "yukseklik": 328,
+          "gorsel": {
+            "x": 168, "y": 392, "genislik": 520, "yukseklik": 296
+          },
+          "olculer": ["Bütçe Gelir", "Kaynak Etkisi (€)", "Kullanılabilirlik Etkisi (€)", "Kısıt Etkisi (€)", "Performans Etkisi (€)", "Fiyat Etkisi (€)", "Gelir"],
+          "alanlar": [],
+          "animasyon": true
+        },
+        {
+          "id": "portfoyHaritasi",
+          "ad": "Portföy haritası",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "5-9",
+          "x": 728, "y": 376, "genislik": 696, "yukseklik": 328,
+          "gorsel": {
+            "x": 744, "y": 392, "genislik": 664, "yukseklik": 296
+          },
+          "olculer": ["Gelir", "Risk Skoru"],
+          "alanlar": [
+            "Santral[Santral]",
+            "Santral[Enlem]",
+            "Santral[Boylam]",
+            "Teknoloji[Teknoloji]"
+          ]
+        },
+        {
+          "id": "teknolojiHalkalari",
+          "ad": "Teknolojiye göre gerçekleşme",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "1-4",
+          "x": 152, "y": 728, "genislik": 552, "yukseklik": 328,
+          "gorsel": {
+            "x": 168, "y": 744, "genislik": 520, "yukseklik": 296
+          },
+          "olculer": ["Gelir", "Bütçe Gerçekleşme %"],
+          "alanlar": [
+            "Teknoloji[Teknoloji]"
+          ],
+          "animasyon": true
+        },
+        {
+          "id": "aylikGelir",
+          "ad": "Aylık gelir",
+          "tur": "yerlesik",
+          "gorselTuru": "lineClusteredColumnComboChart",
+          "sutunlar": "5-9",
+          "x": 728, "y": 728, "genislik": 696, "yukseklik": 328,
+          "gorsel": {
+            "x": 744, "y": 744, "genislik": 664, "yukseklik": 296
+          },
+          "olculer": ["Gelir", "Bütçe Gelir", "Önceki Yıl Gelir"],
+          "alanlar": [
+            "Tarih[Ay Kısa]"
+          ]
+        },
+        {
+          "id": "yoneticiIcgoruleri",
+          "ad": "Yönetici içgörüleri",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "10-12",
+          "x": 1448, "y": 376, "genislik": 408, "yukseklik": 680,
+          "gorsel": {
+            "x": 1464, "y": 392, "genislik": 376, "yukseklik": 648
+          },
+          "olculer": ["Bütçe Sapması (€)", "Anomali Etkisi (€)"],
+          "alanlar": [
+            "Santral[Santral]",
+            "Anomali[Anomali]"
+          ]
+        }
+      ]
+    },
+    "performans": {
+      "ad": "Performans",
+      "soru": "Üretim ve gelir hedeften nerede, ne zaman ayrılıyor?",
+      "gizli": false,
+      "zemin": "zeminler/performans.svg",
+      "baslik": ["donem", "teknoloji", "ulke", "temizle"],
+      "ozelDilimleyiciler": [
+        {
+          "id": "metrik",
+          "ad": "Metrik",
+          "alan": "Metrik[Metrik]",
+          "x": 744, "y": 16, "genislik": 160, "yukseklik": 64
+        },
+        {
+          "id": "zamanGorunumu",
+          "ad": "Zaman görünümü",
+          "alan": "Zaman görünümü[Zaman görünümü]",
+          "x": 920, "y": 16, "genislik": 160, "yukseklik": 64
+        }
+      ],
+      "kartlar": [
+        {
+          "id": "metrikMatrisi",
+          "ad": "Metrik ve zaman görünümü",
+          "tur": "yerlesik",
+          "gorselTuru": "pivotTable",
+          "sutunlar": "1-7",
+          "x": 152, "y": 120, "genislik": 984, "yukseklik": 264,
+          "gorsel": {
+            "x": 168, "y": 136, "genislik": 952, "yukseklik": 232
+          },
+          "olculer": [],
+          "alanlar": [
+            "Metrik[Metrik]",
+            "Zaman görünümü[Zaman görünümü]"
+          ]
+        },
+        {
+          "id": "sapmaTanisi",
+          "ad": "Sapma tanısı",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "8-12",
+          "x": 1160, "y": 120, "genislik": 696, "yukseklik": 264,
+          "gorsel": {
+            "x": 1176, "y": 136, "genislik": 664, "yukseklik": 232
+          },
+          "olculer": ["Üretim Gerçekleşme %", "Kaynak Sapması %", "Kullanılabilirlik Farkı (puan)", "Kısıt Kaybı %", "Bütçe Kısıt Kaybı %"],
+          "alanlar": []
+        },
+        {
+          "id": "uretimTrendi",
+          "ad": "Net üretim ve P90–P10 aralığı",
+          "tur": "yerlesik",
+          "gorselTuru": "lineChart",
+          "sutunlar": "1-7",
+          "x": 152, "y": 408, "genislik": 984, "yukseklik": 312,
+          "gorsel": {
+            "x": 168, "y": 424, "genislik": 952, "yukseklik": 280
+          },
+          "olculer": ["Net Üretim (GWh)", "P50 Bütçe Üretim (GWh)", "P90 Bütçe Üretim (GWh)", "P10 Bütçe Üretim (GWh)"],
+          "alanlar": [
+            "Tarih[Yıl Ay]"
+          ]
+        },
+        {
+          "id": "santralSiralamasi",
+          "ad": "Santral sıralaması",
+          "tur": "yerlesik",
+          "gorselTuru": "tableEx",
+          "sutunlar": "8-12",
+          "x": 1160, "y": 408, "genislik": 696, "yukseklik": 312,
+          "gorsel": {
+            "x": 1176, "y": 424, "genislik": 664, "yukseklik": 280
+          },
+          "olculer": ["Gelir", "Bütçe Gerçekleşme %", "Bütçe Sapması (€)"],
+          "alanlar": [
+            "Santral[Santral]"
+          ]
+        },
+        {
+          "id": "gunlukIsiHaritasi",
+          "ad": "Günlük üretim takvimi",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "1-7",
+          "x": 152, "y": 744, "genislik": 984, "yukseklik": 312,
+          "gorsel": {
+            "x": 168, "y": 760, "genislik": 952, "yukseklik": 280
+          },
+          "olculer": ["Net Üretim (GWh)", "Üretim Gerçekleşme %"],
+          "alanlar": [
+            "Tarih[Tarih]"
+          ]
+        },
+        {
+          "id": "mevsimProfili",
+          "ad": "Mevsim profili",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "8-12",
+          "x": 1160, "y": 744, "genislik": 696, "yukseklik": 312,
+          "gorsel": {
+            "x": 1176, "y": 760, "genislik": 664, "yukseklik": 280
+          },
+          "olculer": ["Net Üretim (GWh)", "P50 Bütçe Üretim (GWh)"],
+          "alanlar": [
+            "Tarih[Ay Kısa]"
+          ]
+        }
+      ]
+    },
+    "bolgeler": {
+      "ad": "Bölgeler",
+      "soru": "Hangi ülke ve pazar geride; neden fiyat mı, kısıt mı, kaynak mı?",
+      "gizli": false,
+      "zemin": "zeminler/bolgeler.svg",
+      "baslik": ["donem", "teknoloji", "ulke", "temizle"],
+      "ozelDilimleyiciler": [
+        {
+          "id": "pazar",
+          "ad": "Pazar",
+          "alan": "Pazar[Pazar]",
+          "x": 920, "y": 16, "genislik": 160, "yukseklik": 64
+        }
+      ],
+      "kartlar": [
+        {
+          "id": "ulkeHaritasi",
+          "ad": "Ülke haritası",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "1-7",
+          "x": 152, "y": 120, "genislik": 984, "yukseklik": 456,
+          "gorsel": {
+            "x": 168, "y": 136, "genislik": 952, "yukseklik": 424
+          },
+          "olculer": ["Gelir", "Bütçe Gerçekleşme %"],
+          "alanlar": [
+            "Ülke[Ülke]"
+          ]
+        },
+        {
+          "id": "ulkeKarnesi",
+          "ad": "Ülke karnesi",
+          "tur": "yerlesik",
+          "gorselTuru": "tableEx",
+          "sutunlar": "8-12",
+          "x": 1160, "y": 120, "genislik": 696, "yukseklik": 456,
+          "gorsel": {
+            "x": 1176, "y": 136, "genislik": 664, "yukseklik": 424
+          },
+          "olculer": ["Gelir", "Bütçe Gerçekleşme %", "Kısıt Kaybı %", "Kaynak Sapması %"],
+          "alanlar": [
+            "Ülke[Ülke]"
+          ]
+        },
+        {
+          "id": "fiyatYakalama",
+          "ad": "Pazara göre fiyat yakalama",
+          "tur": "yerlesik",
+          "gorselTuru": "clusteredBarChart",
+          "sutunlar": "1-4",
+          "x": 152, "y": 600, "genislik": 552, "yukseklik": 456,
+          "gorsel": {
+            "x": 168, "y": 616, "genislik": 520, "yukseklik": 424
+          },
+          "olculer": ["Fiyat Yakalama %"],
+          "alanlar": [
+            "Pazar[Pazar]"
+          ]
+        },
+        {
+          "id": "kisitTrendi",
+          "ad": "Şebeke kısıtı",
+          "tur": "yerlesik",
+          "gorselTuru": "lineChart",
+          "sutunlar": "5-8",
+          "x": 728, "y": 600, "genislik": 552, "yukseklik": 456,
+          "gorsel": {
+            "x": 744, "y": 616, "genislik": 520, "yukseklik": 424
+          },
+          "olculer": ["Kısıt Kaybı %", "Bütçe Kısıt Kaybı %"],
+          "alanlar": [
+            "Tarih[Yıl Ay]"
+          ]
+        },
+        {
+          "id": "kaynakSapmasi",
+          "ad": "Kaynak sapması",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "9-12",
+          "x": 1304, "y": 600, "genislik": 552, "yukseklik": 456,
+          "gorsel": {
+            "x": 1320, "y": 616, "genislik": 520, "yukseklik": 424
+          },
+          "olculer": ["Kaynak Sapması %"],
+          "alanlar": [
+            "Ülke[Ülke]"
+          ]
+        }
+      ]
+    },
+    "operasyon": {
+      "ad": "Operasyon",
+      "soru": "Kayıplar hangi bileşenden geliyor, onarım hedefte mi?",
+      "gizli": false,
+      "zemin": "zeminler/operasyon.svg",
+      "baslik": ["donem", "teknoloji", "ulke", "temizle"],
+      "ozelDilimleyiciler": [
+        {
+          "id": "bilesen",
+          "ad": "Bileşen",
+          "alan": "Bileşen[Bileşen]",
+          "x": 920, "y": 16, "genislik": 160, "yukseklik": 64
+        }
+      ],
+      "kartlar": [
+        {
+          "id": "kpiKullanilabilirlikOp",
+          "ad": "Kullanılabilirlik %",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "1-3",
+          "x": 152, "y": 120, "genislik": 408, "yukseklik": 232,
+          "gorsel": {
+            "x": 168, "y": 136, "genislik": 376, "yukseklik": 200
+          },
+          "olculer": ["Kullanılabilirlik %", "Kullanılabilirlik Hedefi %", "Kullanılabilirlik Farkı (puan)"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "kpiAriza",
+          "ad": "Plansız Arıza Adedi",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "4-6",
+          "x": 584, "y": 120, "genislik": 408, "yukseklik": 232,
+          "gorsel": {
+            "x": 600, "y": 136, "genislik": 376, "yukseklik": 200
+          },
+          "olculer": ["Plansız Arıza Adedi", "Açık Arıza Adedi"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "kpiOnarim",
+          "ad": "Ortalama Onarım Süresi (MTTR)",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "7-9",
+          "x": 1016, "y": 120, "genislik": 408, "yukseklik": 232,
+          "gorsel": {
+            "x": 1032, "y": 136, "genislik": 376, "yukseklik": 200
+          },
+          "olculer": ["Ortalama Onarım Süresi (MTTR)", "MTTR Hedefi (saat)"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "kpiOpex",
+          "ad": "OPEX / MW",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "10-12",
+          "x": 1448, "y": 120, "genislik": 408, "yukseklik": 232,
+          "gorsel": {
+            "x": 1464, "y": 136, "genislik": 376, "yukseklik": 200
+          },
+          "olculer": ["OPEX / MW", "Bütçe OPEX / MW", "OPEX Sapması %"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "bilesenPareto",
+          "ad": "Bileşenlere göre gelir kaybı",
+          "tur": "yerlesik",
+          "gorselTuru": "clusteredBarChart",
+          "sutunlar": "1-7",
+          "x": 152, "y": 376, "genislik": 984, "yukseklik": 328,
+          "gorsel": {
+            "x": 168, "y": 392, "genislik": 952, "yukseklik": 296
+          },
+          "olculer": ["Arıza Gelir Kaybı (€)", "Arıza Kaybı Kümülatif Payı %"],
+          "alanlar": [
+            "Bileşen[Bileşen]"
+          ]
+        },
+        {
+          "id": "kullanilabilirlikTrendi",
+          "ad": "Kullanılabilirlik ve hedef",
+          "tur": "yerlesik",
+          "gorselTuru": "lineChart",
+          "sutunlar": "8-12",
+          "x": 1160, "y": 376, "genislik": 696, "yukseklik": 328,
+          "gorsel": {
+            "x": 1176, "y": 392, "genislik": 664, "yukseklik": 296
+          },
+          "olculer": ["Kullanılabilirlik %", "Kullanılabilirlik Hedefi %"],
+          "alanlar": [
+            "Tarih[Yıl Ay]"
+          ]
+        },
+        {
+          "id": "olayTablosu",
+          "ad": "Arıza ve iş emirleri",
+          "tur": "yerlesik",
+          "gorselTuru": "tableEx",
+          "sutunlar": "1-7",
+          "x": 152, "y": 728, "genislik": 984, "yukseklik": 328,
+          "gorsel": {
+            "x": 168, "y": 744, "genislik": 952, "yukseklik": 296
+          },
+          "olculer": ["Olay Gelir Kaybı (€)", "Olay Onarım Maliyeti (€)"],
+          "alanlar": [
+            "Olay[Olay No]",
+            "Santral[Santral]",
+            "Olay[Olay Türü]",
+            "Bileşen[Bileşen]",
+            "Olay[Olay Başlangıcı]",
+            "Olay[Süre (saat)]",
+            "Olay[Durum]"
+          ]
+        },
+        {
+          "id": "siklikOnarim",
+          "ad": "Arıza sıklığı ve onarım süresi",
+          "tur": "yerlesik",
+          "gorselTuru": "scatterChart",
+          "sutunlar": "8-12",
+          "x": 1160, "y": 728, "genislik": 696, "yukseklik": 328,
+          "gorsel": {
+            "x": 1176, "y": 744, "genislik": 664, "yukseklik": 296
+          },
+          "olculer": ["Plansız Arıza Adedi", "Ortalama Onarım Süresi (MTTR)", "Arıza Gelir Kaybı (€)"],
+          "alanlar": [
+            "Bileşen[Bileşen]"
+          ]
+        }
+      ]
+    },
+    "riskFirsat": {
+      "ad": "Risk & Fırsat",
+      "soru": "Hangi santrallere önce müdahale edilmeli, ne kazanılır?",
+      "gizli": false,
+      "zemin": "zeminler/riskFirsat.svg",
+      "baslik": ["donem", "teknoloji", "ulke", "temizle"],
+      "ozelDilimleyiciler": [
+        {
+          "id": "riskEsigi",
+          "ad": "Risk eşiği",
+          "alan": "Risk eşiği[Risk eşiği]",
+          "x": 920, "y": 16, "genislik": 160, "yukseklik": 64
+        }
+      ],
+      "kartlar": [
+        {
+          "id": "riskGelir",
+          "ad": "Risk skoru ve gelir",
+          "tur": "yerlesik",
+          "gorselTuru": "scatterChart",
+          "sutunlar": "1-7",
+          "x": 152, "y": 120, "genislik": 984, "yukseklik": 456,
+          "gorsel": {
+            "x": 168, "y": 136, "genislik": 952, "yukseklik": 424
+          },
+          "olculer": ["Risk Skoru", "Gelir", "Geri Kazanılabilir Gelir (€)"],
+          "alanlar": [
+            "Santral[Santral]",
+            "Teknoloji[Teknoloji]"
+          ]
+        },
+        {
+          "id": "enRiskliSantraller",
+          "ad": "En riskli santraller",
+          "tur": "yerlesik",
+          "gorselTuru": "tableEx",
+          "sutunlar": "8-12",
+          "x": 1160, "y": 120, "genislik": 696, "yukseklik": 456,
+          "gorsel": {
+            "x": 1176, "y": 136, "genislik": 664, "yukseklik": 424
+          },
+          "olculer": ["Risk Skoru", "En Düşük Varlık Sağlığı", "Gelir", "Geri Kazanılabilir Gelir (€)"],
+          "alanlar": [
+            "Santral[Santral]"
+          ]
+        },
+        {
+          "id": "geriKazanilabilir",
+          "ad": "Geri kazanılabilir gelir",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "1-3",
+          "x": 152, "y": 600, "genislik": 408, "yukseklik": 456,
+          "gorsel": {
+            "x": 168, "y": 616, "genislik": 376, "yukseklik": 424
+          },
+          "olculer": ["Geri Kazanılabilir Gelir (€)"],
+          "alanlar": [
+            "Santral[Santral]"
+          ],
+          "animasyon": true
+        },
+        {
+          "id": "riskSuruculeri",
+          "ad": "Risk sürücüleri",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "4-7",
+          "x": 584, "y": 600, "genislik": 552, "yukseklik": 456,
+          "gorsel": {
+            "x": 600, "y": 616, "genislik": 520, "yukseklik": 424
+          },
+          "olculer": ["Risk Puanı (Sağlık)", "Risk Puanı (Arıza Kaybı)", "Risk Puanı (Arıza Sıklığı)", "Risk Skoru"],
+          "alanlar": [
+            "Santral[Santral]"
+          ]
+        },
+        {
+          "id": "anomaliCizelgesi",
+          "ad": "Anomali zaman çizelgesi",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "8-12",
+          "x": 1160, "y": 600, "genislik": 696, "yukseklik": 456,
+          "gorsel": {
+            "x": 1176, "y": 616, "genislik": 664, "yukseklik": 424
+          },
+          "olculer": ["Anomali Etkisi (€)"],
+          "alanlar": [
+            "Anomali[Anomali]",
+            "Anomali[Anomali Başlangıcı]",
+            "Anomali[Anomali Bitişi]"
+          ]
+        }
+      ]
+    },
+    "santralProfili": {
+      "ad": "Santral Profili",
+      "soru": "Bu santralde ne oluyor?",
+      "gizli": true,
+      "zemin": "zeminler/santralProfili.svg",
+      "baslik": ["donem", "geri"],
+      "ozelDilimleyiciler": [],
+      "kartlar": [
+        {
+          "id": "kimlikKarti",
+          "ad": "Kimlik",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "1-3",
+          "x": 152, "y": 120, "genislik": 408, "yukseklik": 232,
+          "gorsel": {
+            "x": 168, "y": 136, "genislik": 376, "yukseklik": 200
+          },
+          "olculer": ["Kurulu Güç (MW)", "Risk Skoru"],
+          "alanlar": [
+            "Santral[Santral]",
+            "Teknoloji[Teknoloji]",
+            "Ülke[Ülke]",
+            "Santral[Devreye Alma Yılı]",
+            "Santral[Bakım Yüklenicisi]"
+          ]
+        },
+        {
+          "id": "kpiGelirSp",
+          "ad": "Gelir",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "4-6",
+          "x": 584, "y": 120, "genislik": 408, "yukseklik": 232,
+          "gorsel": {
+            "x": 600, "y": 136, "genislik": 376, "yukseklik": 200
+          },
+          "olculer": ["Gelir", "Bütçe Gerçekleşme %"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "kpiUretimSp",
+          "ad": "Net Üretim (GWh)",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "7-9",
+          "x": 1016, "y": 120, "genislik": 408, "yukseklik": 232,
+          "gorsel": {
+            "x": 1032, "y": 136, "genislik": 376, "yukseklik": 200
+          },
+          "olculer": ["Net Üretim (GWh)", "Üretim Gerçekleşme %"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "kpiKullanilabilirlikSp",
+          "ad": "Kullanılabilirlik %",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "10-12",
+          "x": 1448, "y": 120, "genislik": 408, "yukseklik": 232,
+          "gorsel": {
+            "x": 1464, "y": 136, "genislik": 376, "yukseklik": 200
+          },
+          "olculer": ["Kullanılabilirlik %", "Kullanılabilirlik Hedefi %"],
+          "alanlar": [
+            "Tarih[Ay Başlangıcı]"
+          ]
+        },
+        {
+          "id": "gunlukUretim",
+          "ad": "Günlük üretim",
+          "tur": "yerlesik",
+          "gorselTuru": "lineChart",
+          "sutunlar": "1-8",
+          "x": 152, "y": 376, "genislik": 1128, "yukseklik": 328,
+          "gorsel": {
+            "x": 168, "y": 392, "genislik": 1096, "yukseklik": 296
+          },
+          "olculer": ["Potansiyel Üretim (GWh)", "Net Üretim (GWh)", "P50 Bütçe Üretim (GWh)"],
+          "alanlar": [
+            "Tarih[Tarih]"
+          ]
+        },
+        {
+          "id": "kayipDagilimi",
+          "ad": "Kayıp dağılımı",
+          "tur": "yerlesik",
+          "gorselTuru": "clusteredBarChart",
+          "sutunlar": "9-12",
+          "x": 1304, "y": 376, "genislik": 552, "yukseklik": 328,
+          "gorsel": {
+            "x": 1320, "y": 392, "genislik": 520, "yukseklik": 296
+          },
+          "olculer": ["Kayıp Dağılımı (GWh)"],
+          "alanlar": [
+            "Kayıp Türü[Kayıp Türü]"
+          ]
+        },
+        {
+          "id": "olayKaydi",
+          "ad": "Olay kaydı",
+          "tur": "yerlesik",
+          "gorselTuru": "tableEx",
+          "sutunlar": "1-8",
+          "x": 152, "y": 728, "genislik": 1128, "yukseklik": 328,
+          "gorsel": {
+            "x": 168, "y": 744, "genislik": 1096, "yukseklik": 296
+          },
+          "olculer": ["Olay Gelir Kaybı (€)"],
+          "alanlar": [
+            "Olay[Olay No]",
+            "Olay[Olay Türü]",
+            "Bileşen[Bileşen]",
+            "Olay[Olay Başlangıcı]",
+            "Olay[Süre (saat)]",
+            "Olay[Durum]"
+          ]
+        },
+        {
+          "id": "filoKiyasi",
+          "ad": "Filo ortalamasıyla kıyas",
+          "tur": "svg",
+          "gorselTuru": "image",
+          "sutunlar": "9-12",
+          "x": 1304, "y": 728, "genislik": 552, "yukseklik": 328,
+          "gorsel": {
+            "x": 1320, "y": 744, "genislik": 520, "yukseklik": 296
+          },
+          "olculer": ["Bütçe Gerçekleşme %", "Kullanılabilirlik %", "Kısıt Kaybı %", "OPEX / MW"],
+          "alanlar": []
+        }
+      ]
+    }
+  },
+  "ipuclari": {
+    "ipucuSantral": {
+      "id": "ipucuSantral", "ad": "İpucu: Santral", "tur": "svg", "gorselTuru": "image", "genislik": 480, "yukseklik": 320,
+      "olculer": ["Gelir", "Bütçe Gerçekleşme %", "Net Üretim (GWh)", "Kullanılabilirlik %", "Risk Skoru"]
+    },
+    "ipucuAy": {
+      "id": "ipucuAy", "ad": "İpucu: Ay", "tur": "svg", "gorselTuru": "image", "genislik": 480, "yukseklik": 320,
+      "olculer": ["Gelir", "Bütçe Gelir", "Önceki Yıl Gelir", "Net Üretim (GWh)", "FAVÖK", "Kullanılabilirlik %", "Kısıt Kaybı %", "Gerçekleşen Fiyat (€/MWh)"]
+    },
+    "ipucuKpi": {
+      "id": "ipucuKpi", "ad": "İpucu: KPI", "tur": "svg", "gorselTuru": "image", "genislik": 400, "yukseklik": 240,
+      "olculer": ["Gelir", "Net Üretim (GWh)", "FAVÖK", "Kullanılabilirlik %", "Gerçekleşen Fiyat (€/MWh)"]
+    }
+  }
+}

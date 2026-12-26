@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ulke",
+  "position": {
+    "x": 1528,
+    "y": 16,
+    "z": 3000,
+    "width": 160,
+    "height": 64,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ülke"
+                    }
+                  },
+                  "Property": "Ülke"
+                }
+              },
+              "queryRef": "Ülke.Ülke",
+              "nativeQueryRef": "Ülke",
+              "displayName": "Ülke",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "syncGroup": {
+      "groupName": "Ülke",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
+  }
+}

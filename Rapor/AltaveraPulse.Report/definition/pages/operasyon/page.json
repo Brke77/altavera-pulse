@@ -1,0 +1,292 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "operasyon",
+  "displayName": "Operasyon",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'zemin_operasyon.svg'"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "zemin_operasyon.svg"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "bilesenPareto",
+      "target": "kullanilabilirlikTrendi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "olayTablosu",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "siklikOnarim",
+      "type": "DataFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "bilesenPareto",
+      "type": "DataFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "olayTablosu",
+      "type": "DataFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "siklikOnarim",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "bilesenPareto",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "kullanilabilirlikTrendi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "siklikOnarim",
+      "type": "DataFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "bilesenPareto",
+      "type": "DataFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "kullanilabilirlikTrendi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "olayTablosu",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "bilesen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "kpiKullanilabilirlikOp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "kpiAriza",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "kpiOnarim",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bilesenPareto",
+      "target": "kpiOpex",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "bilesen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "kpiKullanilabilirlikOp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "kpiAriza",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "kpiOnarim",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kullanilabilirlikTrendi",
+      "target": "kpiOpex",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "bilesen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "kpiKullanilabilirlikOp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "kpiAriza",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "kpiOnarim",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayTablosu",
+      "target": "kpiOpex",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "bilesen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "kpiKullanilabilirlikOp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "kpiAriza",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "kpiOnarim",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siklikOnarim",
+      "target": "kpiOpex",
+      "type": "NoFilter"
+    }
+  ]
+}

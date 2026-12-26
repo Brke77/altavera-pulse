@@ -1,0 +1,256 @@
+/// Portföydeki santraller: konum, kurulu güç, ekipman, satış modeli ve yüklenici.
+table Santral
+	lineageTag: 18d79383-fbf8-532c-9aa0-3e9b39225f2b
+
+	/// Santral anahtarı
+	column 'Santral ID'
+		dataType: string
+		isHidden
+		lineageTag: 0cf80e44-39d2-575d-a9fe-ebe8af784189
+		summarizeBy: none
+		sourceColumn: Santral ID
+
+		annotation SummarizationSetBy = User
+
+	/// Santral adı
+	column Santral
+		dataType: string
+		lineageTag: 94fe8de2-ab67-5f3b-97f3-1481585066f5
+		summarizeBy: none
+		sourceColumn: Santral
+
+		annotation SummarizationSetBy = User
+
+	/// Teknoloji anahtarı
+	column 'Teknoloji Kodu'
+		dataType: string
+		isHidden
+		lineageTag: 1362f6ac-cbc7-50b9-aa85-0de948e45818
+		summarizeBy: none
+		sourceColumn: Teknoloji Kodu
+
+		annotation SummarizationSetBy = User
+
+	/// Ülke anahtarı
+	column 'Ülke Kodu'
+		dataType: string
+		isHidden
+		lineageTag: 5e4e0bc0-facc-5eff-b74f-e1ab693d46ef
+		summarizeBy: none
+		sourceColumn: Ülke Kodu
+
+		annotation SummarizationSetBy = User
+
+	/// Elektrik pazarı anahtarı
+	column 'Pazar Kodu'
+		dataType: string
+		isHidden
+		lineageTag: db6684c2-e540-55bd-bd2e-f422e4eac381
+		summarizeBy: none
+		sourceColumn: Pazar Kodu
+
+		annotation SummarizationSetBy = User
+
+	/// Portföy bölgesi
+	column 'Santral Bölgesi'
+		dataType: string
+		isHidden
+		lineageTag: 19a833a5-ec88-5770-8e2c-3d409e9b312f
+		summarizeBy: none
+		sourceColumn: Santral Bölgesi
+
+		annotation SummarizationSetBy = User
+
+	/// İl veya eyalet
+	column 'İl / Eyalet'
+		dataType: string
+		lineageTag: ef8e2e88-cc47-556a-8984-24c75554a563
+		summarizeBy: none
+		sourceColumn: İl / Eyalet
+
+		annotation SummarizationSetBy = User
+
+	/// Enlem (derece)
+	column Enlem
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6c1675aa-8f5a-576c-9a27-e745ad580bc1
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Enlem
+
+		annotation SummarizationSetBy = User
+
+	/// Boylam (derece)
+	column Boylam
+		dataType: double
+		formatString: 0.00
+		lineageTag: 60be4610-162a-5961-a126-e8aa0e2a5664
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Boylam
+
+		annotation SummarizationSetBy = User
+
+	/// Kurulu güç (MW)
+	column 'Santral Gücü (MW)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: aa8a7fc6-f555-5467-bbcc-75c21326c898
+		summarizeBy: none
+		sourceColumn: Santral Gücü (MW)
+
+		annotation SummarizationSetBy = User
+
+	/// Türbin, inverter veya hidro türbin modeli
+	column 'Ekipman Modeli'
+		dataType: string
+		lineageTag: 65974024-e0d4-5fbb-aff9-3eddd91abc84
+		summarizeBy: none
+		sourceColumn: Ekipman Modeli
+
+		annotation SummarizationSetBy = User
+
+	/// Bir ekipmanın gücü (MW)
+	column 'Birim Güç (MW)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 80e7c78c-a7bf-59ad-819d-6bd8b707004d
+		summarizeBy: none
+		sourceColumn: Birim Güç (MW)
+
+		annotation SummarizationSetBy = User
+
+	/// Ekipman sayısı
+	column 'Ekipman Adedi'
+		dataType: int64
+		formatString: 0
+		lineageTag: 84b8de7e-228d-5fa8-a4ac-d2ad29d16dc0
+		summarizeBy: none
+		sourceColumn: Ekipman Adedi
+
+		annotation SummarizationSetBy = User
+
+	/// Devreye alınma yılı
+	column 'Devreye Alma Yılı'
+		dataType: int64
+		formatString: 0
+		lineageTag: 20ddac9f-1960-50df-924b-bc690d7fb41c
+		summarizeBy: none
+		sourceColumn: Devreye Alma Yılı
+
+		annotation SummarizationSetBy = User
+
+	/// Güneş izleyici var mı (güneş dışında Uygulanmaz)
+	column 'Güneş İzleyici'
+		dataType: string
+		lineageTag: da7fa319-369d-586e-bb25-b25ea35125dd
+		summarizeBy: none
+		sourceColumn: Güneş İzleyici
+
+		annotation SummarizationSetBy = User
+
+	/// Satış modeli: PPA, Hibrit veya Merchant
+	column 'Satış Modeli'
+		dataType: string
+		lineageTag: 6f843e15-4b83-5f93-8b14-26af5d106a38
+		summarizeBy: none
+		sourceColumn: Satış Modeli
+
+		annotation SummarizationSetBy = User
+
+	/// Üretimin PPA ile satılan payı (0–1)
+	column 'PPA Oranı'
+		dataType: double
+		formatString: 0%
+		lineageTag: d75e2ba9-479d-5fe1-a164-d513bdaa46cd
+		summarizeBy: none
+		sourceColumn: PPA Oranı
+
+		annotation SummarizationSetBy = User
+
+	/// PPA fiyatı (€/MWh); Merchant santrallerde boş
+	column 'PPA Fiyatı (€/MWh)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6625f789-e6b9-5c87-b0f4-c4a8f3135389
+		summarizeBy: none
+		sourceColumn: PPA Fiyatı (€/MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Bakım ve onarım (O&M) yüklenicisi
+	column 'Bakım Yüklenicisi'
+		dataType: string
+		lineageTag: d28cf2a9-c4a4-509d-8e47-78a483cfc66f
+		summarizeBy: none
+		sourceColumn: Bakım Yüklenicisi
+
+		annotation SummarizationSetBy = User
+
+	/// P50 kapasite faktörü (0–1)
+	column 'P50 Kapasite Faktörü'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7febe666-927c-5075-b109-f499efccc7ac
+		summarizeBy: none
+		sourceColumn: P50 Kapasite Faktörü
+
+		annotation SummarizationSetBy = User
+
+	partition Santral = m
+		mode: import
+		queryGroup: 'Boyut Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\dim_santral.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"santral_id", type text},
+				        {"santral_adi", type text},
+				        {"teknoloji_kodu", type text},
+				        {"ulke_kodu", type text},
+				        {"pazar_kodu", type text},
+				        {"bolge", type text},
+				        {"il_bolge", type text},
+				        {"enlem", type number},
+				        {"boylam", type number},
+				        {"kurulu_guc_mw", type number},
+				        {"ekipman_modeli", type text},
+				        {"birim_guc_mw", type number},
+				        {"ekipman_adedi", Int64.Type},
+				        {"devreye_alma_yili", Int64.Type},
+				        {"izleyici", type text},
+				        {"satis_modeli", type text},
+				        {"ppa_orani", type number},
+				        {"ppa_fiyati_eur_mwh", type number},
+				        {"om_yuklenicisi", type text},
+				        {"p50_kapasite_faktoru", type number}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"santral_id", "Santral ID"},
+				        {"santral_adi", "Santral"},
+				        {"teknoloji_kodu", "Teknoloji Kodu"},
+				        {"ulke_kodu", "Ülke Kodu"},
+				        {"pazar_kodu", "Pazar Kodu"},
+				        {"bolge", "Santral Bölgesi"},
+				        {"il_bolge", "İl / Eyalet"},
+				        {"enlem", "Enlem"},
+				        {"boylam", "Boylam"},
+				        {"kurulu_guc_mw", "Santral Gücü (MW)"},
+				        {"ekipman_modeli", "Ekipman Modeli"},
+				        {"birim_guc_mw", "Birim Güç (MW)"},
+				        {"ekipman_adedi", "Ekipman Adedi"},
+				        {"devreye_alma_yili", "Devreye Alma Yılı"},
+				        {"izleyici", "Güneş İzleyici"},
+				        {"satis_modeli", "Satış Modeli"},
+				        {"ppa_orani", "PPA Oranı"},
+				        {"ppa_fiyati_eur_mwh", "PPA Fiyatı (€/MWh)"},
+				        {"om_yuklenicisi", "Bakım Yüklenicisi"},
+				        {"p50_kapasite_faktoru", "P50 Kapasite Faktörü"}
+				    })
+				in
+				    Adlar
+

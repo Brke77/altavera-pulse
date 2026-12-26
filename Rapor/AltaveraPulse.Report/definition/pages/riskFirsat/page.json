@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "riskFirsat",
+  "displayName": "Risk & Fırsat",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'zemin_riskFirsat.svg'"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "zemin_riskFirsat.svg"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "riskGelir",
+      "target": "enRiskliSantraller",
+      "type": "DataFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "riskGelir",
+      "type": "DataFilter"
+    },
+    {
+      "source": "riskGelir",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "riskGelir",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "riskGelir",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "riskGelir",
+      "target": "riskEsigi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "riskGelir",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "riskGelir",
+      "target": "geriKazanilabilir",
+      "type": "NoFilter"
+    },
+    {
+      "source": "riskGelir",
+      "target": "riskSuruculeri",
+      "type": "NoFilter"
+    },
+    {
+      "source": "riskGelir",
+      "target": "anomaliCizelgesi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "riskEsigi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "geriKazanilabilir",
+      "type": "NoFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "riskSuruculeri",
+      "type": "NoFilter"
+    },
+    {
+      "source": "enRiskliSantraller",
+      "target": "anomaliCizelgesi",
+      "type": "NoFilter"
+    }
+  ]
+}

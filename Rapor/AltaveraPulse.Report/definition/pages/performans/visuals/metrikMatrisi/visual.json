@@ -1,0 +1,234 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "metrikMatrisi",
+  "position": {
+    "x": 168,
+    "y": 136,
+    "z": 8000,
+    "width": 952,
+    "height": 232,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zaman görünümü"
+                    }
+                  },
+                  "Property": "Zaman görünümü"
+                }
+              },
+              "queryRef": "Zaman görünümü.Zaman görünümü",
+              "nativeQueryRef": "Zaman görünümü",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Gelir"
+                }
+              },
+              "queryRef": "Ölçüler.Gelir",
+              "nativeQueryRef": "Gelir",
+              "displayName": "Gelir"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Net Üretim (GWh)"
+                }
+              },
+              "queryRef": "Ölçüler.Net Üretim (GWh)",
+              "nativeQueryRef": "Net Üretim (GWh)",
+              "displayName": "Net Üretim (GWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "FAVÖK"
+                }
+              },
+              "queryRef": "Ölçüler.FAVÖK",
+              "nativeQueryRef": "FAVÖK",
+              "displayName": "FAVÖK"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Gerçekleşen Fiyat (€/MWh)"
+                }
+              },
+              "queryRef": "Ölçüler.Gerçekleşen Fiyat (€/MWh)",
+              "nativeQueryRef": "Gerçekleşen Fiyat (€/MWh)",
+              "displayName": "Gerçekleşen Fiyat (€/MWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Kullanılabilirlik %"
+                }
+              },
+              "queryRef": "Ölçüler.Kullanılabilirlik %",
+              "nativeQueryRef": "Kullanılabilirlik %",
+              "displayName": "Kullanılabilirlik %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Kısıt Kaybı %"
+                }
+              },
+              "queryRef": "Ölçüler.Kısıt Kaybı %",
+              "nativeQueryRef": "Kısıt Kaybı %",
+              "displayName": "Kısıt Kaybı %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "OPEX"
+                }
+              },
+              "queryRef": "Ölçüler.OPEX",
+              "nativeQueryRef": "OPEX",
+              "displayName": "OPEX"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrik"
+                    }
+                  },
+                  "Property": "Metrik"
+                }
+              },
+              "index": 0,
+              "length": 7
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "valuesOnRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Metrik ve zaman görünümü'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

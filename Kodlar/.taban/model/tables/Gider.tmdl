@@ -1,0 +1,71 @@
+/// Gerçekleşen işletme giderleri.
+table Gider
+	lineageTag: 6b264bee-45c7-53f8-b97b-2500536b0a02
+
+	/// Ayın ilk günü
+	column 'Ay Başlangıcı'
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: 4125f439-b006-5f77-9649-67b4015b1fa3
+		summarizeBy: none
+		sourceColumn: Ay Başlangıcı
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Santral anahtarı
+	column 'Santral ID'
+		dataType: string
+		isHidden
+		lineageTag: d1e5a881-7520-5bcc-b9c8-f12a46ed2819
+		summarizeBy: none
+		sourceColumn: Santral ID
+
+		annotation SummarizationSetBy = User
+
+	/// Maliyet kalemi anahtarı
+	column 'Maliyet Kalemi ID'
+		dataType: string
+		isHidden
+		lineageTag: 6360ae8c-2963-5735-8362-d4d9305730da
+		summarizeBy: none
+		sourceColumn: Maliyet Kalemi ID
+
+		annotation SummarizationSetBy = User
+
+	/// Gider tutarı (€)
+	column 'Tutar (€)'
+		dataType: double
+		isHidden
+		lineageTag: 449f0668-77f4-555c-8aa2-3d14b3416b01
+		summarizeBy: none
+		sourceColumn: Tutar (€)
+
+		annotation SummarizationSetBy = User
+
+	partition Gider = m
+		mode: import
+		queryGroup: 'Olgu Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\fact_opex_aylik.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"ay_baslangic", type date},
+				        {"santral_id", type text},
+				        {"maliyet_kalemi_id", type text},
+				        {"tutar_eur", type number}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"ay_baslangic", "Ay Başlangıcı"},
+				        {"santral_id", "Santral ID"},
+				        {"maliyet_kalemi_id", "Maliyet Kalemi ID"},
+				        {"tutar_eur", "Tutar (€)"}
+				    })
+				in
+				    Adlar
+

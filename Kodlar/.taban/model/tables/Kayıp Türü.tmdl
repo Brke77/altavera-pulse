@@ -1,0 +1,40 @@
+/// Kayıp dağılımı grafiğinin ekseni; ilişkisi yoktur
+table 'Kayıp Türü'
+	lineageTag: adcd2a1f-3160-5bf3-ac0c-c3ed2d799be6
+
+	/// Üretim kaybının türü
+	column 'Kayıp Türü'
+		dataType: string
+		lineageTag: 6c53b6a3-868d-5b5f-947a-b0fe297c7831
+		summarizeBy: none
+		sourceColumn: [Kayıp Türü]
+		sortByColumn: 'Kayıp Türü Sırası'
+
+		annotation SummarizationSetBy = User
+
+	/// Sıralama
+	column 'Kayıp Türü Sırası'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae408632-d51d-5f7b-a88c-c6e7b8823a3a
+		summarizeBy: none
+		sourceColumn: [Kayıp Türü Sırası]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Kayıp Türü' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Kayıp Türü", STRING,
+				    "Kayıp Türü Sırası", INTEGER,
+				    {
+				        { "Arıza", 1 },
+				        { "Şebeke kesintisi", 2 },
+				        { "Planlı bakım", 3 },
+				        { "Kısıt", 4 },
+				        { "Performans", 5 }
+				    }
+				)
+

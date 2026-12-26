@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "zamanGorunumu",
+  "position": {
+    "x": 920,
+    "y": 16,
+    "z": 6000,
+    "width": 160,
+    "height": 64,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zaman görünümü"
+                    }
+                  },
+                  "Property": "Zaman görünümü"
+                }
+              },
+              "queryRef": "Zaman görünümü.Zaman görünümü",
+              "nativeQueryRef": "Zaman görünümü",
+              "displayName": "Zaman görünümü",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

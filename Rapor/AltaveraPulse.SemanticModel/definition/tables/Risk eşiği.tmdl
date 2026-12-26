@@ -1,0 +1,36 @@
+/// Risk & Fırsat sayfasında en düşük risk skorunu seçtirir; ilişkisi yoktur
+table 'Risk eşiği'
+	lineageTag: 119aa191-d891-5ed2-a101-13f13d4ada4a
+
+	/// En düşük risk skoru
+	column 'Risk eşiği'
+		dataType: int64
+		formatString: "≥ "0
+		lineageTag: 04dae029-ab43-5bfc-9ca3-0b019bb91e41
+		summarizeBy: none
+		sourceColumn: [Risk eşiği]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Risk eşiği' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Risk eşiği", INTEGER,
+				    {
+				        { 0 },
+				        { 5 },
+				        { 10 },
+				        { 15 },
+				        { 20 },
+				        { 25 },
+				        { 30 },
+				        { 35 },
+				        { 40 },
+				        { 45 },
+				        { 50 },
+				        { 55 },
+				        { 60 }
+				    }
+				)
+

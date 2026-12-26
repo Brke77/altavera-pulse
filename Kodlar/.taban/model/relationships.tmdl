@@ -1,0 +1,88 @@
+relationship f3d4d6eb-1412-532b-87b4-810e493fe7c4
+	fromColumn: Santral.'Teknoloji Kodu'
+	toColumn: Teknoloji.'Teknoloji Kodu'
+
+relationship 88900095-aacf-514f-92ac-4b9ac4df1e68
+	fromColumn: Santral.'Ülke Kodu'
+	toColumn: Ülke.'Ülke Kodu'
+
+relationship da138fcc-9d77-5c2c-a983-9b25a4ca5e46
+	fromColumn: Santral.'Pazar Kodu'
+	toColumn: Pazar.'Pazar Kodu'
+
+relationship 03d2799c-ebae-5314-84bf-1d5870943887
+	fromColumn: 'Piyasa Fiyatı'.'Pazar Kodu'
+	toColumn: Pazar.'Pazar Kodu'
+
+relationship 6dedac3c-0409-57c2-b4d4-d25ea8342c96
+	fromColumn: Gider.'Maliyet Kalemi ID'
+	toColumn: 'Maliyet Kalemi'.'Maliyet Kalemi ID'
+
+relationship f2a02385-3447-5f85-9a58-dde61b43d871
+	fromColumn: Olay.'Bileşen ID'
+	toColumn: Bileşen.'Bileşen ID'
+
+relationship faf97d7c-e925-5d41-93e6-945f7249755e
+	fromColumn: 'Varlık Sağlığı'.'Bileşen ID'
+	toColumn: Bileşen.'Bileşen ID'
+
+relationship 33562a43-c313-552d-a2d4-813e36716e72
+	fromColumn: Olay.'Anomali ID'
+	toColumn: Anomali.'Anomali ID'
+
+relationship 65f02dbf-0250-5efc-b28c-49b6e1b2d836
+	fromColumn: 'Anomali Etkisi'.'Anomali ID'
+	toColumn: Anomali.'Anomali ID'
+
+relationship f44d2cc7-c3a7-5295-88f0-965ca3a6f0a6
+	fromColumn: Üretim.'Santral ID'
+	toColumn: Santral.'Santral ID'
+
+relationship b71c98be-8f9a-5e99-a755-adda238fd90f
+	fromColumn: Bütçe.'Santral ID'
+	toColumn: Santral.'Santral ID'
+
+relationship 14069370-9ee0-5e74-87cb-4b771778a92b
+	fromColumn: Gider.'Santral ID'
+	toColumn: Santral.'Santral ID'
+
+relationship 20a1c1ff-4ef0-5e56-9fb5-0cb14535c602
+	fromColumn: Olay.'Santral ID'
+	toColumn: Santral.'Santral ID'
+
+relationship f780f685-035f-5a75-b291-5ce098c4ab36
+	fromColumn: 'Varlık Sağlığı'.'Santral ID'
+	toColumn: Santral.'Santral ID'
+
+relationship 44431ca4-7a32-53f4-958e-2d6786d85750
+	fromColumn: 'Anomali Etkisi'.'Santral ID'
+	toColumn: Santral.'Santral ID'
+
+relationship d62fd3cc-4535-5bbf-84ad-f4f9228ccf2a
+	fromColumn: Üretim.Tarih
+	toColumn: Tarih.Tarih
+
+relationship 98c70875-4419-522d-b788-9c8f2e02ad34
+	fromColumn: Bütçe.'Ay Başlangıcı'
+	toColumn: Tarih.Tarih
+
+relationship 6268465f-cdb0-574c-a8b2-369d319e2266
+	fromColumn: Gider.'Ay Başlangıcı'
+	toColumn: Tarih.Tarih
+
+relationship 1125ddc3-22c7-502e-808a-509fd93abdd1
+	fromColumn: Olay.'Başlangıç Tarihi'
+	toColumn: Tarih.Tarih
+
+relationship 2134e13e-88b4-5698-befa-3ce3788ba484
+	fromColumn: 'Piyasa Fiyatı'.Tarih
+	toColumn: Tarih.Tarih
+
+relationship 9bc40415-1c31-5293-806a-c369711a1730
+	fromColumn: 'Varlık Sağlığı'.'Ay Başlangıcı'
+	toColumn: Tarih.Tarih
+
+relationship aa9da8cd-8a01-56f4-9882-313ed2c9949c
+	fromColumn: 'Anomali Etkisi'.Tarih
+	toColumn: Tarih.Tarih
+

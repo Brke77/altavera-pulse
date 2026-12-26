@@ -1,0 +1,127 @@
+/// Ülkeler, bölgeleri, pazarları ve harita konumları.
+table Ülke
+	lineageTag: 54012db1-d7d0-57f9-aa15-4607d94f1e1a
+
+	/// Ülke anahtarı (ISO-2)
+	column 'Ülke Kodu'
+		dataType: string
+		isHidden
+		lineageTag: 34ca89d5-5710-5a45-b5d8-e383c08acfc3
+		summarizeBy: none
+		sourceColumn: Ülke Kodu
+
+		annotation SummarizationSetBy = User
+
+	/// Ülke adı
+	column Ülke
+		dataType: string
+		lineageTag: cccc393c-f19a-5047-a747-c7c2579d664d
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Ülke
+
+		annotation SummarizationSetBy = User
+
+	/// Portföy bölgesi
+	column Bölge
+		dataType: string
+		lineageTag: d83ab845-ffeb-50c0-bba6-5ee51fa4aec8
+		summarizeBy: none
+		sourceColumn: Bölge
+
+		annotation SummarizationSetBy = User
+
+	/// Ülkenin elektrik pazarı
+	column 'Pazar Kodu'
+		dataType: string
+		isHidden
+		lineageTag: 20889838-d08d-5ea6-8396-8b8963e014e9
+		summarizeBy: none
+		sourceColumn: Pazar Kodu
+
+		annotation SummarizationSetBy = User
+
+	/// ISO-3 kodu; harita eşlemesi için
+	column ISO3
+		dataType: string
+		isHidden
+		lineageTag: e8c4cb67-66c0-5624-ae03-f1250811b724
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = User
+
+	/// ISO sayısal kodu
+	column 'ISO Sayısal'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 005861fa-7472-5883-8237-9784ec268d19
+		summarizeBy: none
+		sourceColumn: ISO Sayısal
+
+		annotation SummarizationSetBy = User
+
+	/// Etiket konumu, enlem
+	column 'Ülke Enlemi'
+		dataType: double
+		isHidden
+		lineageTag: 11b2e615-af4a-5cc3-b8b6-886d2092cd21
+		summarizeBy: none
+		sourceColumn: Ülke Enlemi
+
+		annotation SummarizationSetBy = User
+
+	/// Etiket konumu, boylam
+	column 'Ülke Boylamı'
+		dataType: double
+		isHidden
+		lineageTag: 04f4e5a3-60d1-5309-8aba-2721466cb536
+		summarizeBy: none
+		sourceColumn: Ülke Boylamı
+
+		annotation SummarizationSetBy = User
+
+	/// Yarımküre; mevsim yorumunda kullanılır
+	column Yarımküre
+		dataType: string
+		lineageTag: c9296584-31e5-520e-9343-060cf2cea904
+		summarizeBy: none
+		sourceColumn: Yarımküre
+
+		annotation SummarizationSetBy = User
+
+	partition Ülke = m
+		mode: import
+		queryGroup: 'Boyut Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\dim_ulke.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"ulke_kodu", type text},
+				        {"ulke_adi", type text},
+				        {"bolge", type text},
+				        {"pazar_kodu", type text},
+				        {"iso3", type text},
+				        {"iso_sayisal", Int64.Type},
+				        {"enlem", type number},
+				        {"boylam", type number},
+				        {"yarimkure", type text}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"ulke_kodu", "Ülke Kodu"},
+				        {"ulke_adi", "Ülke"},
+				        {"bolge", "Bölge"},
+				        {"pazar_kodu", "Pazar Kodu"},
+				        {"iso3", "ISO3"},
+				        {"iso_sayisal", "ISO Sayısal"},
+				        {"enlem", "Ülke Enlemi"},
+				        {"boylam", "Ülke Boylamı"},
+				        {"yarimkure", "Yarımküre"}
+				    })
+				in
+				    Adlar
+

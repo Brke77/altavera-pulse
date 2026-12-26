@@ -1,0 +1,52 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: tr-TR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parametreler
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Boyut Tabloları'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Olgu Tabloları'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Bilgi
+
+	annotation PBI_QueryGroupOrder = 3
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ProjeKlasoru", "Tarih", "Santral", "Teknoloji", "Ülke", "Pazar", "Bileşen", "Maliyet Kalemi", "Anomali", "Üretim", "Bütçe", "Gider", "Olay", "Piyasa Fiyatı", "Varlık Sağlığı", "Anomali Etkisi", "Veri Bilgisi", "Ölçüler", "Hareket"]
+
+ref table Ölçüler
+ref table Tarih
+ref table Santral
+ref table Teknoloji
+ref table Ülke
+ref table Pazar
+ref table Bileşen
+ref table 'Maliyet Kalemi'
+ref table Anomali
+ref table Üretim
+ref table Bütçe
+ref table Gider
+ref table Olay
+ref table 'Piyasa Fiyatı'
+ref table 'Varlık Sağlığı'
+ref table 'Anomali Etkisi'
+ref table 'Veri Bilgisi'
+ref table 'Zaman görünümü'
+ref table Metrik
+ref table Hareket
+ref table 'Risk eşiği'
+ref table 'Kayıp Türü'
+

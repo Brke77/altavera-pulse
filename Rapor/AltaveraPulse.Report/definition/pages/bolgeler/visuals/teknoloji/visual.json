@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "teknoloji",
+  "position": {
+    "x": 1352,
+    "y": 16,
+    "z": 2000,
+    "width": 160,
+    "height": 64,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Teknoloji"
+                    }
+                  },
+                  "Property": "Teknoloji"
+                }
+              },
+              "queryRef": "Teknoloji.Teknoloji",
+              "nativeQueryRef": "Teknoloji",
+              "displayName": "Teknoloji",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "syncGroup": {
+      "groupName": "Teknoloji",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
+  }
+}

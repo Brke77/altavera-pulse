@@ -1,0 +1,16 @@
+bilesen_id,bilesen_adi,teknoloji_kodu,kategori,hedef_onarim_saat,saglik_izleniyor
+DSL,Dişli kutusu,RZG,Mekanik,480.0,True
+JEN,Jeneratör,RZG,Elektrik,240.0,True
+KNT,Kanat,RZG,Mekanik,168.0,True
+PTC,Pitch sistemi,RZG,Mekanik,12.0,False
+YAW,Yaw sistemi,RZG,Mekanik,16.0,False
+KNV,Konverter ve güç elektroniği,RZG,Elektrik,16.0,False
+INV,İnverter,GNS,Elektrik,36.0,True
+IZL,İzleyici (tracker),GNS,Mekanik,24.0,False
+DZI,Panel dizisi / DC devre,GNS,Elektrik,48.0,False
+TRB,Hidro türbin (çark),HDR,Hidromekanik,240.0,True
+HJN,Hidro jeneratör,HDR,Elektrik,168.0,True
+SAL,Su alma yapısı ve kapaklar,HDR,Hidromekanik,24.0,False
+TRF,Trafo merkezi,ORTAK,Elektrik,72.0,True
+SBK,Şebeke kesintisi (dış kaynaklı),ORTAK,Şebeke,8.0,False
+PBK,Planlı bakım kampanyası,ORTAK,Planlı,,False

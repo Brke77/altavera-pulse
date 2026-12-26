@@ -1,0 +1,40 @@
+santral_id,santral_adi,teknoloji_kodu,ulke_kodu,pazar_kodu,bolge,il_bolge,enlem,boylam,kurulu_guc_mw,ekipman_modeli,birim_guc_mw,ekipman_adedi,devreye_alma_yili,izleyici,satis_modeli,ppa_orani,ppa_fiyati_eur_mwh,om_yuklenicisi,p50_kapasite_faktoru
+SNT-01,Meltem Sırtı RES,RZG,TR,TUR,Doğu Avrupa ve Türkiye,İzmir,38.63,26.54,129.6,AV-3.6,3.6,36,2015,Uygulanmaz,Hibrit,0.5,56.0,Rotor Teknik,0.3576
+SNT-02,Kuzey Boğaz RES,RZG,TR,TUR,Doğu Avrupa ve Türkiye,Çanakkale,39.78,26.36,140.0,ZF-5.6,5.6,25,2021,Uygulanmaz,PPA,0.8,52.0,Rotor Teknik,0.3667
+SNT-03,Susurluk Tepeleri RES,RZG,TR,TUR,Doğu Avrupa ve Türkiye,Balıkesir,39.91,28.16,79.2,AV-3.6,3.6,22,2014,Uygulanmaz,Merchant,0.0,,Rotor Teknik,0.3106
+SNT-04,Bozkır Işığı GES,GNS,TR,TUR,Doğu Avrupa ve Türkiye,Konya,37.95,32.7,160.0,INV-3.2,3.2,50,2019,Hayır,Hibrit,0.6,48.0,HelioServ,0.2213
+SNT-05,Toros Güneşi GES,GNS,TR,TUR,Doğu Avrupa ve Türkiye,Antalya,36.74,29.91,89.6,INV-3.2,3.2,28,2020,Hayır,Merchant,0.0,,HelioServ,0.2057
+SNT-06,İkiz Vadi HES,HDR,TR,TUR,Doğu Avrupa ve Türkiye,Rize,40.78,40.56,66.0,HT-22,22.0,3,2013,Uygulanmaz,Merchant,0.0,,Aqua Mekanik,0.4311
+SNT-07,Cierzo Alto Parque Eólico,RZG,ES,IBR,Güney Avrupa,Zaragoza,41.55,-1.1,151.2,AV-3.6,3.6,42,2012,Uygulanmaz,Merchant,0.0,,Rotor Teknik,0.2758
+SNT-08,Páramo Norte Parque Eólico,RZG,ES,IBR,Güney Avrupa,Burgos,42.45,-3.55,108.0,AV-3.6,3.6,30,2013,Uygulanmaz,Hibrit,0.4,50.0,Rotor Teknik,0.2695
+SNT-09,Levante Sur Parque Eólico,RZG,ES,IBR,Güney Avrupa,Cádiz,36.06,-5.62,112.0,ZF-5.6,5.6,20,2020,Uygulanmaz,PPA,0.75,47.0,Rotor Teknik,0.308
+SNT-10,Campiña Planta Solar,GNS,ES,IBR,Güney Avrupa,Sevilla,37.45,-5.75,304.0,INV-3.2,3.2,95,2021,Evet,PPA,0.7,42.0,HelioServ,0.266
+SNT-11,Vegas Altas Planta Solar,GNS,ES,IBR,Güney Avrupa,Badajoz,38.95,-6.1,256.0,INV-3.2,3.2,80,2022,Evet,Merchant,0.0,,HelioServ,0.2542
+SNT-12,Mancha Clara Planta Solar,GNS,ES,IBR,Güney Avrupa,Albacete,38.9,-2.4,192.0,INV-3.2,3.2,60,2019,Hayır,Hibrit,0.5,45.0,HelioServ,0.2232
+SNT-13,Minho Atlântico Parque Eólico,RZG,PT,IBR,Güney Avrupa,Viana do Castelo,41.8,-8.55,100.8,AV-3.6,3.6,28,2014,Uygulanmaz,PPA,0.7,55.0,Rotor Teknik,0.303
+SNT-14,Douro Vivo Central Hídrica,HDR,PT,IBR,Güney Avrupa,Vila Real,41.16,-7.55,72.0,HT-18,18.0,4,2011,Uygulanmaz,Hibrit,0.4,60.0,Aqua Mekanik,0.3767
+SNT-15,Planície Central Solar,GNS,PT,IBR,Güney Avrupa,Évora,38.4,-7.7,176.0,INV-3.2,3.2,55,2020,Evet,PPA,0.8,44.0,HelioServ,0.2215
+SNT-16,Tavoliere Impianto Solare,GNS,IT,ITA,Güney Avrupa,Foggia,41.4,15.6,144.0,INV-3.2,3.2,45,2018,Hayır,Merchant,0.0,,HelioServ,0.2045
+SNT-17,Etna Sole Impianto Solare,GNS,IT,ITA,Güney Avrupa,Catania,37.4,14.95,112.0,INV-3.2,3.2,35,2019,Hayır,Hibrit,0.5,70.0,HelioServ,0.2044
+SNT-18,Irpinia Parco Eolico,RZG,IT,ITA,Güney Avrupa,Avellino,41.05,15.15,90.0,AV-3.6,3.6,25,2013,Uygulanmaz,Merchant,0.0,,Rotor Teknik,0.2422
+SNT-19,Murge Parco Eolico,RZG,IT,ITA,Güney Avrupa,Bari,40.9,16.45,100.8,ZF-5.6,5.6,18,2021,Uygulanmaz,PPA,0.7,68.0,Rotor Teknik,0.26
+SNT-20,Évia Aiolikó Párko,RZG,GR,GRC,Güney Avrupa,Eubea,38.45,24.05,108.0,AV-3.6,3.6,30,2016,Uygulanmaz,Hibrit,0.5,70.0,Rotor Teknik,0.3344
+SNT-21,Arkadia Aiolikó Párko,RZG,GR,GRC,Güney Avrupa,Arkadia,37.45,22.35,89.6,ZF-5.6,5.6,16,2022,Uygulanmaz,Merchant,0.0,,Rotor Teknik,0.2937
+SNT-22,Kozani Ilios Fotovoltaikó,GNS,GR,GRC,Güney Avrupa,Kozani,40.3,21.8,198.4,INV-3.2,3.2,62,2023,Hayır,Hibrit,0.6,62.0,HelioServ,0.1866
+SNT-23,Dobrogea Parc Eolian,RZG,RO,ROU,Doğu Avrupa ve Türkiye,Constanța,44.3,28.3,136.8,AV-3.6,3.6,38,2012,Uygulanmaz,Merchant,0.0,,Rotor Teknik,0.2776
+SNT-24,Delta Parc Eolian,RZG,RO,ROU,Doğu Avrupa ve Türkiye,Tulcea,45.05,28.6,86.4,AV-3.6,3.6,24,2015,Uygulanmaz,Hibrit,0.4,72.0,Rotor Teknik,0.2781
+SNT-25,Argeș Hidrocentrală,HDR,RO,ROU,Doğu Avrupa ve Türkiye,Argeș,45.4,24.6,45.0,HT-15,15.0,3,2010,Uygulanmaz,Merchant,0.0,,Aqua Mekanik,0.3917
+SNT-26,Nordfriesland Windpark,RZG,DE,DEU,Kuzey ve Orta Avrupa,Schleswig-Holstein,54.6,8.95,134.4,NX-4.2,4.2,32,2017,Uygulanmaz,Hibrit,0.5,66.0,Nord Servis,0.2719
+SNT-27,Ostfriesland Windpark,RZG,DE,DEU,Kuzey ve Orta Avrupa,Niedersachsen,53.45,7.45,117.6,NX-4.2,4.2,28,2018,Uygulanmaz,Merchant,0.0,,Nord Servis,0.25
+SNT-28,Oberbayern Solarpark,GNS,DE,DEU,Kuzey ve Orta Avrupa,Bayern,48.75,11.45,128.0,INV-3.2,3.2,40,2020,Hayır,PPA,0.8,58.0,HelioServ,0.1162
+SNT-29,Lausitz Solarpark,GNS,DE,DEU,Kuzey ve Orta Avrupa,Brandenburg,51.6,14.1,176.0,INV-3.2,3.2,55,2022,Hayır,Hibrit,0.5,55.0,HelioServ,0.1107
+SNT-30,Highland Ridge Wind Farm,RZG,GB,GBR,Kuzey ve Orta Avrupa,Highland,57.35,-4.45,123.2,ZF-5.6,5.6,22,2020,Uygulanmaz,PPA,0.7,68.0,Nord Servis,0.3425
+SNT-31,Southern Uplands Wind Farm,RZG,GB,GBR,Kuzey ve Orta Avrupa,Dumfries and Galloway,55.45,-3.7,126.0,NX-4.2,4.2,30,2018,Uygulanmaz,Hibrit,0.5,64.0,Nord Servis,0.3252
+SNT-32,Atacama Sol Norte,GNS,CL,CHL,Latin Amerika,Antofagasta,-23.1,-69.8,320.0,INV-3.2,3.2,100,2019,Evet,Hibrit,0.5,38.0,Andina O&M,0.3167
+SNT-33,Pampa Sol Calama,GNS,CL,CHL,Latin Amerika,Antofagasta,-22.5,-68.9,224.0,INV-3.2,3.2,70,2021,Evet,Merchant,0.0,,Andina O&M,0.3337
+SNT-34,Biobío Parque Eólico,RZG,CL,CHL,Latin Amerika,Biobío,-37.55,-72.3,134.4,ZF-5.6,5.6,24,2020,Uygulanmaz,PPA,0.8,50.0,Andina O&M,0.3139
+SNT-35,Los Ríos Central Hidro,HDR,CL,CHL,Latin Amerika,Los Ríos,-39.85,-72.15,60.0,HT-20,20.0,3,2016,Uygulanmaz,PPA,0.7,55.0,Aqua Mekanik,0.5039
+SNT-36,Potiguar Parque Eólico,RZG,BR,BRA,Latin Amerika,Rio Grande do Norte,-5.4,-36.2,168.0,ZF-5.6,5.6,30,2019,Uygulanmaz,PPA,0.8,36.0,Andina O&M,0.4516
+SNT-37,Chapada Parque Eólico,RZG,BR,BRA,Latin Amerika,Bahia,-10.4,-41.2,145.6,ZF-5.6,5.6,26,2021,Uygulanmaz,Hibrit,0.5,38.0,Andina O&M,0.4376
+SNT-38,Sertão Usina Solar,GNS,BR,BRA,Latin Amerika,Minas Gerais,-15.8,-43.3,240.0,INV-3.2,3.2,75,2022,Evet,PPA,0.7,34.0,Andina O&M,0.2513
+SNT-39,Serra Mineira Central Hidrelétrica,HDR,BR,BRA,Latin Amerika,Minas Gerais,-20.9,-44.6,48.0,HT-16,16.0,3,2014,Uygulanmaz,Merchant,0.0,,Aqua Mekanik,0.4852

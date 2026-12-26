@@ -1,0 +1,98 @@
+/// Seçili ölçüyü farklı dönemlerde gösteren hesaplama grubu
+table 'Zaman görünümü'
+	lineageTag: bbb2c263-956d-5f41-90fa-d10524c5d5a2
+
+	calculationGroup
+		precedence: 10
+
+		/// Seçili dönemin değeri
+		calculationItem 'Seçili Dönem' = SELECTEDMEASURE ()
+
+		/// Önceki yılın aynı dönemi
+		calculationItem 'Önceki Yıl' =
+				IF (
+				    MIN ( 'Tarih'[Tarih] ) >= EDATE ( MAX ( 'Veri Bilgisi'[Gerçekleşen Başlangıç] ), 12 ),
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        CALCULATETABLE (
+				            DATEADD ( 'Tarih'[Tarih], -1, YEAR ),
+				            KEEPFILTERS ( 'Tarih'[Gerçekleşen Dönem] = TRUE () )
+				        )
+				    )
+				)
+
+		/// Önceki yıla göre değişim; yüzde ölçülerinde yüzde puan farkı
+		calculationItem 'Yıllık Değişim %' =
+				VAR Simdi = SELECTEDMEASURE ()
+				VAR Onceki =
+				    IF (
+				        MIN ( 'Tarih'[Tarih] ) >= EDATE ( MAX ( 'Veri Bilgisi'[Gerçekleşen Başlangıç] ), 12 ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            CALCULATETABLE (
+				                DATEADD ( 'Tarih'[Tarih], -1, YEAR ),
+				                KEEPFILTERS ( 'Tarih'[Gerçekleşen Dönem] = TRUE () )
+				            )
+				        )
+				    )
+				RETURN
+				    IF (
+				        NOT ISBLANK ( Onceki ),
+				        IF ( ISSELECTEDMEASURE ( [PPA Payı %], [Fiyat Yakalama %], [Bütçe Sapması %], [Bütçe Gerçekleşme %], [Üretim Gerçekleşme %], [Kaynak Sapması %], [Kısıt Kaybı %], [Bütçe Kısıt Kaybı %], [Kullanılabilirlik %], [Kullanılabilirlik Hedefi %], [Arıza Kaybı Kümülatif Payı %], [OPEX Sapması %], [FAVÖK Gerçekleşme %], [FAVÖK Marjı], [Bütçe FAVÖK Marjı], [Yıllık Değişim %], [YBB Bütçe Gerçekleşme %], [YBB Yıllık Değişim %], [Net Üretim Yıllık Değişim %], [FAVÖK Yıllık Değişim %], [Arıza Kaybı % (Son 12 Ay)] ), ( Simdi - Onceki ) * 100, DIVIDE ( Simdi - Onceki, Onceki ) )
+				    )
+
+			formatStringDefinition =
+					IF (
+					    ISSELECTEDMEASURE ( [PPA Payı %], [Fiyat Yakalama %], [Bütçe Sapması %], [Bütçe Gerçekleşme %], [Üretim Gerçekleşme %], [Kaynak Sapması %], [Kısıt Kaybı %], [Bütçe Kısıt Kaybı %], [Kullanılabilirlik %], [Kullanılabilirlik Hedefi %], [Arıza Kaybı Kümülatif Payı %], [OPEX Sapması %], [FAVÖK Gerçekleşme %], [FAVÖK Marjı], [Bütçe FAVÖK Marjı], [Yıllık Değişim %], [YBB Bütçe Gerçekleşme %], [YBB Yıllık Değişim %], [Net Üretim Yıllık Değişim %], [FAVÖK Yıllık Değişim %], [Arıza Kaybı % (Son 12 Ay)] ),
+					    "+0.00 ""puan"";-0.00 ""puan"";0.00 ""puan""",
+					    "+0.0%;-0.0%;0.0%"
+					)
+
+		/// Yıl başından beri
+		calculationItem YBB =
+				IF (
+				    MIN ( 'Tarih'[Tarih] ) <= MAX ( 'Veri Bilgisi'[Gerçekleşen Bitiş] ),
+				    CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Tarih'[Tarih] ) )
+				)
+
+		/// Önceki yılın başından aynı güne kadar
+		calculationItem 'YBB Önceki Yıl' =
+				VAR SonTarih = MIN ( MAX ( 'Tarih'[Tarih] ), MAX ( 'Veri Bilgisi'[Gerçekleşen Bitiş] ) )
+				VAR OncekiSon = IF ( SonTarih = EOMONTH ( SonTarih, 0 ), EOMONTH ( SonTarih, -12 ), EDATE ( SonTarih, -12 ) )
+				RETURN
+				    IF (
+				        MIN ( 'Tarih'[Tarih] ) <= MAX ( 'Veri Bilgisi'[Gerçekleşen Bitiş] ),
+				        CALCULATE ( SELECTEDMEASURE (), DATESBETWEEN ( 'Tarih'[Tarih], DATE ( YEAR ( OncekiSon ), 1, 1 ), OncekiSon ) )
+				    )
+
+		/// Son gerçekleşen günde biten 12 ay
+		calculationItem 'Son 12 Ay' =
+				VAR SonTarih = MIN ( MAX ( 'Tarih'[Tarih] ), MAX ( 'Veri Bilgisi'[Gerçekleşen Bitiş] ) )
+				VAR PencereOncesi = IF ( SonTarih = EOMONTH ( SonTarih, 0 ), EOMONTH ( SonTarih, -12 ), EDATE ( SonTarih, -12 ) )
+				RETURN
+				    IF (
+				        MIN ( 'Tarih'[Tarih] ) <= MAX ( 'Veri Bilgisi'[Gerçekleşen Bitiş] ) && PencereOncesi + 1 >= MAX ( 'Veri Bilgisi'[Gerçekleşen Başlangıç] ),
+				        CALCULATE ( SELECTEDMEASURE (), DATESBETWEEN ( 'Tarih'[Tarih], PencereOncesi + 1, SonTarih ) )
+				    )
+
+	/// Dönem görünümünün adı
+	column 'Zaman görünümü'
+		dataType: string
+		lineageTag: 06f4c256-6525-5f2c-9a8a-7ace296dbe13
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Sıra
+
+		annotation SummarizationSetBy = User
+
+	/// Gösterim sırası
+	column Sıra
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 441e41e9-4bdf-511d-88d6-129f1e4688d6
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = User
+

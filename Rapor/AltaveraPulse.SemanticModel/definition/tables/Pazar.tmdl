@@ -1,0 +1,55 @@
+/// Elektrik pazarları.
+table Pazar
+	lineageTag: b00a38c8-a095-5d48-9d75-695a667bffb5
+
+	/// Pazar anahtarı
+	column 'Pazar Kodu'
+		dataType: string
+		isHidden
+		lineageTag: e02d1952-a023-50ee-827c-4f35a4ede35b
+		summarizeBy: none
+		sourceColumn: Pazar Kodu
+
+		annotation SummarizationSetBy = User
+
+	/// Pazar adı
+	column Pazar
+		dataType: string
+		lineageTag: 3de50d23-1a5f-5240-a7f3-11b3911ddad3
+		summarizeBy: none
+		sourceColumn: Pazar
+
+		annotation SummarizationSetBy = User
+
+	/// Pazardaki ülke kodları
+	column 'Pazar Ülkeleri'
+		dataType: string
+		isHidden
+		lineageTag: 4f43fbb1-51fd-5cca-b1ca-201b770d240b
+		summarizeBy: none
+		sourceColumn: Pazar Ülkeleri
+
+		annotation SummarizationSetBy = User
+
+	partition Pazar = m
+		mode: import
+		queryGroup: 'Boyut Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\dim_pazar.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"pazar_kodu", type text},
+				        {"pazar_adi", type text},
+				        {"ulkeler", type text}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"pazar_kodu", "Pazar Kodu"},
+				        {"pazar_adi", "Pazar"},
+				        {"ulkeler", "Pazar Ülkeleri"}
+				    })
+				in
+				    Adlar
+

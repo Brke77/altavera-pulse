@@ -1,0 +1,300 @@
+/// Takvim. Gerçekleşen ve bütçe dönemini birlikte kapsar.
+table Tarih
+	lineageTag: 846fb004-8225-54af-9623-18969d178389
+	dataCategory: Time
+
+	/// Gün; tablonun anahtarı
+	column Tarih
+		dataType: dateTime
+		isKey
+		formatString: dd.MM.yyyy
+		lineageTag: 730069f5-8120-52bc-9424-e0638322d477
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Takvim yılı
+	column Yıl
+		dataType: int64
+		formatString: 0
+		lineageTag: d0a8321c-c73f-592a-a418-fe5a754627a6
+		summarizeBy: none
+		sourceColumn: Yıl
+
+		annotation SummarizationSetBy = User
+
+	/// Çeyrek numarası (1–4)
+	column 'Çeyrek No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 10faa434-ac7a-5f40-9dc1-f1965dc91e23
+		summarizeBy: none
+		sourceColumn: Çeyrek No
+
+		annotation SummarizationSetBy = User
+
+	/// Çeyrek etiketi
+	column Çeyrek
+		dataType: string
+		lineageTag: b722e8a2-8af2-58ec-9073-68f2d21b4f16
+		summarizeBy: none
+		sourceColumn: Çeyrek
+		sortByColumn: 'Çeyrek No'
+
+		annotation SummarizationSetBy = User
+
+	/// Yıl ve çeyrek etiketi
+	column 'Yıl Çeyrek'
+		dataType: string
+		lineageTag: 06aa68d4-6f0c-565a-93e5-d66ee25a4da1
+		summarizeBy: none
+		sourceColumn: Yıl Çeyrek
+
+		annotation SummarizationSetBy = User
+
+	/// Ay numarası; ay adlarını sıralar
+	column 'Ay No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45f92cda-cc32-5bc1-93b7-b0670caab65f
+		summarizeBy: none
+		sourceColumn: Ay No
+
+		annotation SummarizationSetBy = User
+
+	/// Ay adı (Türkçe)
+	column Ay
+		dataType: string
+		lineageTag: 49314775-dadf-5fd3-8a98-8b968b4ad996
+		summarizeBy: none
+		sourceColumn: Ay
+		sortByColumn: 'Ay No'
+
+		annotation SummarizationSetBy = User
+
+	/// Kısa ay adı
+	column 'Ay Kısa'
+		dataType: string
+		lineageTag: a4acd3ed-1b4e-5a83-aa9f-33f510cdb029
+		summarizeBy: none
+		sourceColumn: Ay Kısa
+		sortByColumn: 'Ay No'
+
+		annotation SummarizationSetBy = User
+
+	/// Yıl-ay etiketi
+	column 'Yıl Ay'
+		dataType: string
+		lineageTag: f307e4e6-e73a-5cce-b57f-f01fa3109752
+		summarizeBy: none
+		sourceColumn: Yıl Ay
+		sortByColumn: 'Yıl Ay No'
+
+		annotation SummarizationSetBy = User
+
+	/// Yıl-ay sıralama numarası
+	column 'Yıl Ay No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2bda1871-9bc3-5333-b7da-f51ae193cd0c
+		summarizeBy: none
+		sourceColumn: Yıl Ay No
+
+		annotation SummarizationSetBy = User
+
+	/// Ayın ilk günü; aylık olgu tablolarının tarihi
+	column 'Ay Başlangıcı'
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 04836fe4-fd40-5022-bbf6-716fc896ac8a
+		summarizeBy: none
+		sourceColumn: Ay Başlangıcı
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Aydaki gün sayısı
+	column 'Aydaki Gün Sayısı'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 572d93cd-2a24-5c34-bb0d-e139d2753116
+		summarizeBy: none
+		sourceColumn: Aydaki Gün Sayısı
+
+		annotation SummarizationSetBy = User
+
+	/// ISO hafta numarası
+	column Hafta
+		dataType: int64
+		formatString: 0
+		lineageTag: ab54f9ae-e1bc-5de2-8b8a-9c7d0179f7f2
+		summarizeBy: none
+		sourceColumn: Hafta
+
+		annotation SummarizationSetBy = User
+
+	/// Ay içindeki gün
+	column 'Ayın Günü'
+		dataType: int64
+		formatString: 0
+		lineageTag: b63f2d04-dd4c-5aff-ac67-7a2c8d892823
+		summarizeBy: none
+		sourceColumn: Ayın Günü
+
+		annotation SummarizationSetBy = User
+
+	/// Yıl içindeki gün
+	column 'Yılın Günü'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 80aaacb7-7442-595b-b0f0-47292d5596a9
+		summarizeBy: none
+		sourceColumn: Yılın Günü
+
+		annotation SummarizationSetBy = User
+
+	/// Haftanın günü (1 = Pazartesi)
+	column 'Haftanın Günü No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ce60f6d1-e2e1-5f8f-8f91-dc48777e40cf
+		summarizeBy: none
+		sourceColumn: Haftanın Günü No
+
+		annotation SummarizationSetBy = User
+
+	/// Gün adı
+	column Gün
+		dataType: string
+		lineageTag: 30a5e8be-efbf-5736-9001-eb53c1fb99d6
+		summarizeBy: none
+		sourceColumn: Gün
+		sortByColumn: 'Haftanın Günü No'
+
+		annotation SummarizationSetBy = User
+
+	/// Kısa gün adı
+	column 'Gün Kısa'
+		dataType: string
+		lineageTag: dd2527af-045f-56ed-bbb2-92435213410c
+		summarizeBy: none
+		sourceColumn: Gün Kısa
+		sortByColumn: 'Haftanın Günü No'
+
+		annotation SummarizationSetBy = User
+
+	/// Cumartesi veya pazar mı
+	column 'Hafta Sonu'
+		dataType: boolean
+		lineageTag: 88a8475b-ad4b-56ec-b40e-de1988b5a240
+		summarizeBy: none
+		sourceColumn: Hafta Sonu
+
+		annotation SummarizationSetBy = User
+
+	/// Kuzey yarımküreye göre mevsim
+	column 'Mevsim (Kuzey)'
+		dataType: string
+		lineageTag: c1dceead-6606-5115-b20f-be3f06245ef4
+		summarizeBy: none
+		sourceColumn: Mevsim (Kuzey)
+
+		annotation SummarizationSetBy = User
+
+	/// Gün için gerçekleşen veri var mı (31.10.2026'ya kadar True)
+	column 'Gerçekleşen Dönem'
+		dataType: boolean
+		lineageTag: 334e74d1-b57b-5aa8-95e5-a392723313db
+		summarizeBy: none
+		sourceColumn: Gerçekleşen Dönem
+
+		annotation SummarizationSetBy = User
+
+	/// Yıldan güne iniş
+	hierarchy Takvim
+		lineageTag: c3fc47d7-bbfc-5d70-afe1-14b7f9fdc876
+
+		level Yıl
+			lineageTag: 7bffc87f-2c95-59e5-9b52-94f9fa2e198b
+			column: Yıl
+
+		level Çeyrek
+			lineageTag: de00b69f-a7ce-5737-a1cd-8cc41acf5787
+			column: Çeyrek
+
+		level Ay
+			lineageTag: 99922aee-cdd6-5e90-802b-696996907101
+			column: Ay
+
+		level Tarih
+			lineageTag: 7c5bb055-4482-5bd9-9d75-d2629384831b
+			column: Tarih
+
+	partition Tarih = m
+		mode: import
+		queryGroup: 'Boyut Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\dim_tarih.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"tarih", type date},
+				        {"yil", Int64.Type},
+				        {"ceyrek_no", Int64.Type},
+				        {"ceyrek", type text},
+				        {"yil_ceyrek", type text},
+				        {"ay_no", Int64.Type},
+				        {"ay_adi", type text},
+				        {"ay_kisa", type text},
+				        {"yil_ay", type text},
+				        {"yil_ay_no", Int64.Type},
+				        {"ay_baslangic", type date},
+				        {"ay_gun_sayisi", Int64.Type},
+				        {"iso_hafta", Int64.Type},
+				        {"gun_no_ay", Int64.Type},
+				        {"gun_no_yil", Int64.Type},
+				        {"haftanin_gunu_no", Int64.Type},
+				        {"gun_adi", type text},
+				        {"gun_kisa", type text},
+				        {"hafta_sonu", type logical},
+				        {"mevsim_kuzey", type text},
+				        {"gerceklesen_donem", type logical}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"tarih", "Tarih"},
+				        {"yil", "Yıl"},
+				        {"ceyrek_no", "Çeyrek No"},
+				        {"ceyrek", "Çeyrek"},
+				        {"yil_ceyrek", "Yıl Çeyrek"},
+				        {"ay_no", "Ay No"},
+				        {"ay_adi", "Ay"},
+				        {"ay_kisa", "Ay Kısa"},
+				        {"yil_ay", "Yıl Ay"},
+				        {"yil_ay_no", "Yıl Ay No"},
+				        {"ay_baslangic", "Ay Başlangıcı"},
+				        {"ay_gun_sayisi", "Aydaki Gün Sayısı"},
+				        {"iso_hafta", "Hafta"},
+				        {"gun_no_ay", "Ayın Günü"},
+				        {"gun_no_yil", "Yılın Günü"},
+				        {"haftanin_gunu_no", "Haftanın Günü No"},
+				        {"gun_adi", "Gün"},
+				        {"gun_kisa", "Gün Kısa"},
+				        {"hafta_sonu", "Hafta Sonu"},
+				        {"mevsim_kuzey", "Mevsim (Kuzey)"},
+				        {"gerceklesen_donem", "Gerçekleşen Dönem"}
+				    })
+				in
+				    Adlar
+

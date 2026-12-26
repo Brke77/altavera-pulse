@@ -1,0 +1,81 @@
+/// Teknoloji adları, renkleri ve sıralaması.
+table Teknoloji
+	lineageTag: 3949a342-37e3-5658-abea-afca25348e55
+
+	/// Teknoloji anahtarı
+	column 'Teknoloji Kodu'
+		dataType: string
+		isHidden
+		lineageTag: f952e3fa-573f-5716-9ebf-081cc59537d7
+		summarizeBy: none
+		sourceColumn: Teknoloji Kodu
+
+		annotation SummarizationSetBy = User
+
+	/// Teknoloji adı
+	column Teknoloji
+		dataType: string
+		lineageTag: c0c66ecb-d059-57f0-b12b-fd3f45250b52
+		summarizeBy: none
+		sourceColumn: Teknoloji
+		sortByColumn: 'Teknoloji Sırası'
+
+		annotation SummarizationSetBy = User
+
+	/// Raporda kullanılacak renk
+	column 'Teknoloji Rengi'
+		dataType: string
+		isHidden
+		lineageTag: e7c3c581-f561-55cb-89f1-7793210ae58b
+		summarizeBy: none
+		sourceColumn: Teknoloji Rengi
+
+		annotation SummarizationSetBy = User
+
+	/// Simge adı
+	column 'Teknoloji İkonu'
+		dataType: string
+		isHidden
+		lineageTag: 0b5fab03-5924-5b8b-9f9a-9e3c6fa5c07a
+		summarizeBy: none
+		sourceColumn: Teknoloji İkonu
+
+		annotation SummarizationSetBy = User
+
+	/// Gösterim sırası
+	column 'Teknoloji Sırası'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1620d9ca-2895-564a-b532-ccb9c8783320
+		summarizeBy: none
+		sourceColumn: Teknoloji Sırası
+
+		annotation SummarizationSetBy = User
+
+	partition Teknoloji = m
+		mode: import
+		queryGroup: 'Boyut Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\dim_teknoloji.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"teknoloji_kodu", type text},
+				        {"teknoloji_adi", type text},
+				        {"renk_hex", type text},
+				        {"ikon", type text},
+				        {"siralama", Int64.Type}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"teknoloji_kodu", "Teknoloji Kodu"},
+				        {"teknoloji_adi", "Teknoloji"},
+				        {"renk_hex", "Teknoloji Rengi"},
+				        {"ikon", "Teknoloji İkonu"},
+				        {"siralama", "Teknoloji Sırası"}
+				    })
+				in
+				    Adlar
+

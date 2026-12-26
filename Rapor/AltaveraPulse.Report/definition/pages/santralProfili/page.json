@@ -1,0 +1,230 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "santralProfili",
+  "displayName": "Santral Profili",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'zemin_santralProfili.svg'"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "zemin_santralProfili.svg"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "gunlukUretim",
+      "target": "kayipDagilimi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "gunlukUretim",
+      "target": "olayKaydi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "gunlukUretim",
+      "type": "DataFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "olayKaydi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "gunlukUretim",
+      "type": "DataFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "kayipDagilimi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "gunlukUretim",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gunlukUretim",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gunlukUretim",
+      "target": "kimlikKarti",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gunlukUretim",
+      "target": "kpiGelirSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gunlukUretim",
+      "target": "kpiUretimSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gunlukUretim",
+      "target": "kpiKullanilabilirlikSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gunlukUretim",
+      "target": "filoKiyasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "kimlikKarti",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "kpiGelirSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "kpiUretimSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "kpiKullanilabilirlikSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kayipDagilimi",
+      "target": "filoKiyasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "kimlikKarti",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "kpiGelirSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "kpiUretimSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "kpiKullanilabilirlikSp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "olayKaydi",
+      "target": "filoKiyasi",
+      "type": "NoFilter"
+    }
+  ],
+  "type": "Drillthrough",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "santralSuzgeci",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Santral"
+              }
+            },
+            "Property": "Santral"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "santralProfiliBaglantisi",
+    "type": "Drillthrough",
+    "referenceScope": "Default",
+    "acceptsFilterContext": "None",
+    "parameters": [
+      {
+        "name": "santralParametresi",
+        "boundFilter": "santralSuzgeci",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Santral"
+              }
+            },
+            "Property": "Santral"
+          }
+        }
+      }
+    ]
+  }
+}

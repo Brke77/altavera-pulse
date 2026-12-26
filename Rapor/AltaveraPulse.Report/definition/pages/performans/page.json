@@ -1,0 +1,317 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "performans",
+  "displayName": "Performans",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'zemin_performans.svg'"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "zemin_performans.svg"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "metrik",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "zamanGorunumu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "uretimTrendi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "santralSiralamasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "sapmaTanisi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "gunlukIsiHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrik",
+      "target": "mevsimProfili",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "metrik",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "uretimTrendi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "santralSiralamasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "sapmaTanisi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "gunlukIsiHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "zamanGorunumu",
+      "target": "mevsimProfili",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "uretimTrendi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "santralSiralamasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "metrikMatrisi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "santralSiralamasi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "metrikMatrisi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "uretimTrendi",
+      "type": "DataFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "metrik",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "zamanGorunumu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "sapmaTanisi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "gunlukIsiHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrikMatrisi",
+      "target": "mevsimProfili",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "metrik",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "zamanGorunumu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "sapmaTanisi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "gunlukIsiHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "uretimTrendi",
+      "target": "mevsimProfili",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "donem",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "teknoloji",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "ulke",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "metrik",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "zamanGorunumu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "hareket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "sapmaTanisi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "gunlukIsiHaritasi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "santralSiralamasi",
+      "target": "mevsimProfili",
+      "type": "NoFilter"
+    }
+  ]
+}

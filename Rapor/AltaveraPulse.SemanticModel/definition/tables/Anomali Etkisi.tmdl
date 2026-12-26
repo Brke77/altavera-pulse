@@ -1,0 +1,94 @@
+/// Anomalilerin günlük enerji ve gelir etkisi.
+table 'Anomali Etkisi'
+	lineageTag: 184a0ad6-061e-5765-b9f9-35042fb7e349
+
+	/// Anomali anahtarı
+	column 'Anomali ID'
+		dataType: string
+		isHidden
+		lineageTag: c40bf624-8cab-5242-bcd6-6c0d83b99309
+		summarizeBy: none
+		sourceColumn: Anomali ID
+
+		annotation SummarizationSetBy = User
+
+	/// Santral anahtarı
+	column 'Santral ID'
+		dataType: string
+		isHidden
+		lineageTag: f15cbcfb-4c03-5df4-8fc0-7a326adc1bb2
+		summarizeBy: none
+		sourceColumn: Santral ID
+
+		annotation SummarizationSetBy = User
+
+	/// Gün
+	column Tarih
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: f6d7f7b7-acfc-5be2-849e-56839bf2a5a3
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Etki yolu: Kaynak, Fiyat, Kısıt, Arıza vb.
+	column Mekanizma
+		dataType: string
+		lineageTag: 9d350cd5-0297-5e21-a537-a783ac1d0541
+		summarizeBy: none
+		sourceColumn: Mekanizma
+
+		annotation SummarizationSetBy = User
+
+	/// Enerji etkisi (MWh; eksi = kayıp)
+	column 'Etki (MWh)'
+		dataType: double
+		isHidden
+		lineageTag: 0223becc-19df-5bc9-bc04-254d0f46fc9b
+		summarizeBy: none
+		sourceColumn: Etki (MWh)
+
+		annotation SummarizationSetBy = User
+
+	/// Gelir etkisi (€; eksi = kayıp)
+	column 'Etki (€)'
+		dataType: double
+		isHidden
+		lineageTag: 52e6f0ad-73b4-5cdb-9658-51a15f5e3bee
+		summarizeBy: none
+		sourceColumn: Etki (€)
+
+		annotation SummarizationSetBy = User
+
+	partition 'Anomali Etkisi' = m
+		mode: import
+		queryGroup: 'Olgu Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\fact_anomali_etki.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"anomali_id", type text},
+				        {"santral_id", type text},
+				        {"tarih", type date},
+				        {"mekanizma", type text},
+				        {"etki_mwh", type number},
+				        {"etki_eur", type number}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"anomali_id", "Anomali ID"},
+				        {"santral_id", "Santral ID"},
+				        {"tarih", "Tarih"},
+				        {"mekanizma", "Mekanizma"},
+				        {"etki_mwh", "Etki (MWh)"},
+				        {"etki_eur", "Etki (€)"}
+				    })
+				in
+				    Adlar
+

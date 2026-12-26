@@ -1,0 +1,68 @@
+/// OPEX kalemleri.
+table 'Maliyet Kalemi'
+	lineageTag: 11533268-9daa-58ed-a843-5d6346199e7c
+
+	/// Maliyet kalemi anahtarı
+	column 'Maliyet Kalemi ID'
+		dataType: string
+		isHidden
+		lineageTag: e4c21d3c-8984-5e91-adc2-67f7be4deb96
+		summarizeBy: none
+		sourceColumn: Maliyet Kalemi ID
+
+		annotation SummarizationSetBy = User
+
+	/// Kalem adı
+	column 'Maliyet Kalemi'
+		dataType: string
+		lineageTag: 1a23456a-3072-5d19-85fc-a5fc3f731ffe
+		summarizeBy: none
+		sourceColumn: Maliyet Kalemi
+		sortByColumn: 'Maliyet Kalemi Sırası'
+
+		annotation SummarizationSetBy = User
+
+	/// Sabit veya Değişken
+	column 'Gider Türü'
+		dataType: string
+		lineageTag: b4465799-0163-5204-8a0b-4260335ca7da
+		summarizeBy: none
+		sourceColumn: Gider Türü
+
+		annotation SummarizationSetBy = User
+
+	/// Gösterim sırası
+	column 'Maliyet Kalemi Sırası'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2013cffd-c75e-5ddb-a4d5-a24085ff3c83
+		summarizeBy: none
+		sourceColumn: Maliyet Kalemi Sırası
+
+		annotation SummarizationSetBy = User
+
+	partition 'Maliyet Kalemi' = m
+		mode: import
+		queryGroup: 'Boyut Tabloları'
+		source =
+				let
+				    // CSV dosyası proje klasöründen okunur (UTF-8)
+				    Kaynak = Csv.Document(File.Contents(ProjeKlasoru & "\Veri\dim_maliyet_kalemi.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				    // Sayı ve tarihler nokta ondalıklı olduğu için en-US kültürüyle çevrilir
+				    Turler = Table.TransformColumnTypes(Basliklar, {
+				        {"maliyet_kalemi_id", type text},
+				        {"maliyet_kalemi_adi", type text},
+				        {"tur", type text},
+				        {"siralama", Int64.Type}
+				    }, "en-US"),
+				    Adlar = Table.RenameColumns(Turler, {
+				        {"maliyet_kalemi_id", "Maliyet Kalemi ID"},
+				        {"maliyet_kalemi_adi", "Maliyet Kalemi"},
+				        {"tur", "Gider Türü"},
+				        {"siralama", "Maliyet Kalemi Sırası"}
+				    })
+				in
+				    Adlar
+

@@ -1,0 +1,7 @@
+maliyet_kalemi_id,maliyet_kalemi_adi,tur,siralama
+MK01,Planlı bakım (O&M sözleşmesi),Sabit,1
+MK02,Plansız onarım,Değişken,2
+MK03,Arazi kirası,Sabit,3
+MK04,Sigorta,Sabit,4
+MK05,Şebeke ve iletim ücreti,Değişken,5
+MK06,Varlık yönetimi ve personel,Sabit,6
